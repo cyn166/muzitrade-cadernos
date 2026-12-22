@@ -29,6 +29,8 @@ Fica no git só dado com `pode_distribuir: "sim"`. Os outros, como os da Binance
 
 | Nome | Conteúdo | Licença |
 |---|---|---|
-| `btc-1d-2021-2025` | Bitcoin em dólar, um candle por dia, de 2021 a 2025. Usado na AP02 | Da Binance, sem uso comercial. Fica só no computador de quem baixou |
+| `btc-1d-2021-2025` | Bitcoin em dólar, um candle por dia, de 2021 a 2025. Usado na AP02, na AP05 e na AP53 | Da Binance, sem uso comercial. Fica só no computador de quem baixou |
+| `eth-1d-2021-2025` | Ethereum, no mesmo formato. Usado na AP05 | A mesma |
+| `ouro-1d-2021-2025` | PAX Gold (PAXG), um token que acompanha o preço do ouro. Usado na AP05 | A mesma |
 
-Para baixar, com o ambiente pronto: `.venv/bin/python dados/baixar.py btc-1d-2021-2025`. O programa grava o arquivo e a ficha em `dados/baixados/`.
+Para baixar, com o ambiente pronto: `.venv/bin/python dados/baixar.py btc-1d-2021-2025`, com o nome do dado no fim. O programa grava o arquivo e a ficha em `dados/baixados/`.

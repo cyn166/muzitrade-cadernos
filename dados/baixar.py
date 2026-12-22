@@ -14,7 +14,11 @@ from pathlib import Path
 
 PASTA = Path(__file__).resolve().parent / "baixados"
 ENDERECO = "https://data-api.binance.vision/api/v3/klines"
-CATALOGO = {"btc-1d-2021-2025": ("BTCUSDT", "2021-01-01", "2025-12-31")}
+CATALOGO = {
+    "btc-1d-2021-2025": ("BTCUSDT", "2021-01-01", "2025-12-31"),
+    "eth-1d-2021-2025": ("ETHUSDT", "2021-01-01", "2025-12-31"),
+    "ouro-1d-2021-2025": ("PAXGUSDT", "2021-01-01", "2025-12-31"),
+}
 COLUNAS = [
     ("data", "data", "UTC", "Dia do candle, que abre e fecha à meia-noite do horário mundial"),
     ("abertura", "numero", "USDT", "Primeiro preço do dia"),
