@@ -10,17 +10,29 @@ Precisa de uma conta Google. Clique, rode a primeira célula e siga o caderno.
 |---|---|
 | Álgebra Linear: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-algebra-linear.ipynb) |
 | Cálculo e Otimização: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-calculo-e-otimizacao.ipynb) |
+| Dados Financeiros: da Fonte ao Dataset: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-dados-financeiros.ipynb) |
 | Distribuições e Processos Aleatórios: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-distribuicoes-e-processos.ipynb) |
+| Estatística: Estimar e Testar: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-estatistica-estimar-e-testar.ipynb) |
 | Matemática dos Retornos: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-matematica-dos-retornos.ipynb) |
+| Método de Pesquisa Quantitativa: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-metodo-de-pesquisa.ipynb) |
 | Probabilidade e Simulação: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-probabilidade-e-simulacao.ipynb) |
 | Python Científico: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-python-cientifico.ipynb) |
+| Regressão e Reamostragem: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-regressao-e-reamostragem.ipynb) |
+| Séries Temporais: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-series-temporais.ipynb) |
 | AP01. Perda e recuperação | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP01-perda-e-recuperacao.ipynb) |
 | AP02. O relatório que roda em outra máquina | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP02-relatorio-que-roda.ipynb) |
 | AP03. O caminho de uma ordem | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP03-o-caminho-de-uma-ordem.ipynb) |
 | AP04. O tamanho que maximiza o crescimento | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP04-tamanho-e-crescimento.ipynb) |
 | AP05. A carteira como vetor | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP05-carteira-como-vetor.ipynb) |
 | AP06. Mil traders sem vantagem | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP06-mil-traders-sem-vantagem.ipynb) |
+| AP07. Este retorno é diferente de zero? | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP07-diferente-de-zero.ipynb) |
+| AP08. O candle semanal certo | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP08-candle-semanal.ipynb) |
+| AP09. O dataset estragado | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP09-dataset-estragado.ipynb) |
+| AP10. O protocolo antes do dado | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP10-protocolo-antes-do-dado.ipynb) |
+| AP11. Fatos conhecidos dos retornos | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP11-fatos-dos-retornos.ipynb) |
+| AP12. Previsão contra palpite ingênuo | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP12-previsao-contra-palpite.ipynb) |
 | AP53. O dia que a normal dizia impossível | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP53-o-dia-impossivel.ipynb) |
+| AP57. Quanto disto é só o mercado? | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP57-so-o-mercado.ipynb) |
 
 O Google avisa que o caderno não foi feito por ele. É normal: clique em executar assim mesmo.
 
@@ -65,11 +77,14 @@ Alguns cadernos usam preços reais, que não podemos distribuir. Você baixa dir
 .venv/bin/python dados/baixar.py btc-1d-2021-2025
 .venv/bin/python dados/baixar.py eth-1d-2021-2025
 .venv/bin/python dados/baixar.py ouro-1d-2021-2025
+.venv/bin/python dados/baixar.py btc-1h-2025
+.venv/bin/python dados/baixar.py petr4-1d-2021-2025
+.venv/bin/python dados/baixar.py bova11-1d-2021-2025
 ```
 
-O primeiro é o do Bitcoin, usado em mais de um caderno. Os outros dois são só para a AP05.
+O primeiro é o do Bitcoin, usado em quase todos. Os outros são de poucos cadernos, e cada caderno diz de qual precisa.
 
-No Windows, troque `.venv/bin/python` por `.venv\Scripts\python`. A licença desses dados não permite uso comercial. Ela está na ficha criada junto com o arquivo.
+No Windows, troque `.venv/bin/python` por `.venv\Scripts\python`. A licença desses dados é só para uso pessoal, sem uso comercial. Ela está na ficha criada junto com o arquivo.
 
 ## Conferir tudo
 

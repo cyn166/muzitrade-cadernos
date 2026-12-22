@@ -1,0 +1,51 @@
+{
+  "nome": "Candles inventados, com erros de propósito",
+  "versao": "1.0",
+  "criado_em": "2026-12-22",
+  "origem": "Sorteado pela MuziTrade para a AP09. Os erros foram plantados, e a lista deles está só na solução",
+  "licenca": "Feito pela MuziTrade. Sem dado de terceiros",
+  "pode_distribuir": "sim",
+  "arquivo": "candles.csv",
+  "sha256": "d40177a00c9e87a9cd38de33fb85a1ed4891401b56d5af31479693449a0a8ce8",
+  "linhas": 398,
+  "colunas": [
+    {
+      "nome": "data",
+      "tipo": "data",
+      "unidade": "UTC",
+      "descricao": "Dia do candle"
+    },
+    {
+      "nome": "abertura",
+      "tipo": "numero",
+      "unidade": "unidades de moeda",
+      "descricao": "Primeiro preço"
+    },
+    {
+      "nome": "maxima",
+      "tipo": "numero",
+      "unidade": "unidades de moeda",
+      "descricao": "Maior preço"
+    },
+    {
+      "nome": "minima",
+      "tipo": "numero",
+      "unidade": "unidades de moeda",
+      "descricao": "Menor preço"
+    },
+    {
+      "nome": "fechamento",
+      "tipo": "numero",
+      "unidade": "unidades de moeda",
+      "descricao": "Último preço"
+    },
+    {
+      "nome": "volume",
+      "tipo": "numero",
+      "unidade": "unidades do ativo",
+      "descricao": "Quantidade negociada"
+    }
+  ],
+  "limitacoes": "Não é um ativo real. Tem erros de vários tipos. Não use sem limpar",
+  "vies_de_sobrevivencia": false
+}
