@@ -1,0 +1,63 @@
+{
+  "nome": "Petrobras, números de cada trimestre com a data de entrega, 2021 a 2025",
+  "versao": "1.0",
+  "criado_em": "2026-12-22",
+  "origem": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC, ITR e DFP, demonstrações consolidadas, coletado em 2026-12-22",
+  "licenca": "Open Data Commons Open Database License (ODbL). Fonte: CVM, dados abertos. https://opendatacommons.org/licenses/odbl/",
+  "pode_distribuir": "sim",
+  "arquivo": "balancos.csv",
+  "sha256": "63869fdf9912fdced56cabffbcdc8530e27648b468fd63cfe790ca283eb571df",
+  "linhas": 20,
+  "colunas": [
+    {
+      "nome": "fim_do_trimestre",
+      "tipo": "data",
+      "unidade": "dia",
+      "descricao": "Último dia do trimestre"
+    },
+    {
+      "nome": "entregue_em",
+      "tipo": "data",
+      "unidade": "dia",
+      "descricao": "Dia em que a CVM recebeu a primeira versão"
+    },
+    {
+      "nome": "ultima_versao_em",
+      "tipo": "data",
+      "unidade": "dia",
+      "descricao": "Dia em que a CVM recebeu a última versão"
+    },
+    {
+      "nome": "versoes",
+      "tipo": "inteiro",
+      "unidade": "número",
+      "descricao": "Quantas versões a empresa entregou"
+    },
+    {
+      "nome": "receita",
+      "tipo": "inteiro",
+      "unidade": "milhões de R$",
+      "descricao": "Receita do trimestre"
+    },
+    {
+      "nome": "lucro",
+      "tipo": "inteiro",
+      "unidade": "milhões de R$",
+      "descricao": "Lucro líquido do trimestre, com a parte dos minoritários"
+    },
+    {
+      "nome": "patrimonio",
+      "tipo": "inteiro",
+      "unidade": "milhões de R$",
+      "descricao": "Patrimônio líquido no fim do trimestre"
+    },
+    {
+      "nome": "ativo",
+      "tipo": "inteiro",
+      "unidade": "milhões de R$",
+      "descricao": "Ativo total no fim do trimestre"
+    }
+  ],
+  "limitacoes": "O quarto trimestre é uma conta nossa: o ano menos os nove meses. Quando há mais de uma versão, os números são os da última. A entrega tem o dia, e não a hora. Uma empresa só, escolhida hoje",
+  "vies_de_sobrevivencia": true
+}

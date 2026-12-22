@@ -1,0 +1,57 @@
+{
+  "nome": "Uma hora de ordens limitadas, sorteada",
+  "versao": "1.0",
+  "criado_em": "2026-12-22",
+  "origem": "Sorteado pela MuziTrade, com semente fixa",
+  "licenca": "Feito pela MuziTrade. Sem dado de terceiros",
+  "pode_distribuir": "sim",
+  "arquivo": "tabela.csv",
+  "sha256": "d2eea64749a4de0e5e73797b2934c5305a59e71e7cf4e7dd3224b4ccce8fa806",
+  "linhas": 3107,
+  "colunas": [
+    {
+      "nome": "ordem",
+      "tipo": "inteiro",
+      "unidade": "número",
+      "descricao": "Número da ordem"
+    },
+    {
+      "nome": "nasce",
+      "tipo": "numero",
+      "unidade": "segundos",
+      "descricao": "Quando entrou no livro"
+    },
+    {
+      "nome": "lado",
+      "tipo": "texto",
+      "unidade": "compra ou venda",
+      "descricao": "Lado do livro"
+    },
+    {
+      "nome": "distancia",
+      "tipo": "inteiro",
+      "unidade": "ticks",
+      "descricao": "Distância do melhor preço do mesmo lado"
+    },
+    {
+      "nome": "quantidade",
+      "tipo": "inteiro",
+      "unidade": "ações",
+      "descricao": "Tamanho da ordem"
+    },
+    {
+      "nome": "morre",
+      "tipo": "numero",
+      "unidade": "segundos",
+      "descricao": "Quando saiu do livro"
+    },
+    {
+      "nome": "fim",
+      "tipo": "texto",
+      "unidade": "motivo",
+      "descricao": "executada ou cancelada"
+    }
+  ],
+  "limitacoes": "Não é um mercado real. O arquivo não diz quem mandou cada ordem, como acontece de verdade",
+  "vies_de_sobrevivencia": false
+}

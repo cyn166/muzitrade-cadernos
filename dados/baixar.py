@@ -5,10 +5,13 @@
 
 import csv
 import hashlib
+import io
 import json
 import sys
 import time
 import urllib.request
+import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -23,6 +26,8 @@ CATALOGO = {
     # Ações e fundos da B3, pelo Yahoo Finance (o nome termina em .SA)
     "petr4-1d-2021-2025": ("PETR4.SA", "2021-01-01", "2025-12-31"),
     "bova11-1d-2021-2025": ("BOVA11.SA", "2021-01-01", "2025-12-31"),
+    # A lista de moedas começa no dia em que o par abriu
+    "arb-1d-2023-2025": ("ARBUSDT", "2023-03-23", "2025-12-31"),
 }
 YAHOO = "https://query1.finance.yahoo.com/v8/finance/chart"
 COLUNAS = [
@@ -120,10 +125,187 @@ def conferir_dias(linhas: list[list], inicio: str, fim: str) -> None:
         raise SystemExit(f"A fonte devolveu {len(linhas)} dias, e o período tem {len(esperados)}. Nada foi gravado.")
 
 
+# Dados com formato próprio: cada função devolve (linhas, colunas, ficha).
+ARQUIVOS = "https://data.binance.vision/data/futures/um"
+DA_BINANCE = "CC BY-NC-SA 4.0, sem uso comercial. Termos: https://data.binance.vision/Binance_Vision-Terms_of_Use.pdf"
+CESTA = ["BTCUSDT", "ETHUSDT", "SOLUSDT", "BNBUSDT", "PETR4.SA", "VALE3.SA", "ITUB4.SA", "BOVA11.SA"]
+
+
+def tabela_zip(url: str, ler=urllib.request.urlopen) -> list[dict]:
+    """O CSV de dentro de um zip, com o nome das colunas."""
+    for tentativa in range(4):
+        try:
+            with ler(url, timeout=30) as r:
+                pacote = zipfile.ZipFile(io.BytesIO(r.read()))
+            return list(csv.DictReader(io.TextIOWrapper(pacote.open(pacote.namelist()[0]), encoding="utf-8")))
+        except Exception:
+            if tentativa == 3:
+                raise SystemExit(f"A fonte não respondeu: {url}. Nada foi gravado. Tente de novo em alguns minutos.") from None
+            time.sleep(1 + tentativa)
+    return []
+
+
+def todos_os_dias(inicio: str, fim: str) -> list[str]:
+    d0 = date.fromisoformat(inicio)
+    return [(d0 + timedelta(i)).isoformat() for i in range((date.fromisoformat(fim) - d0).days + 1)]
+
+
+def perpetuo(inicio="2023-01-01", fim="2025-12-31", simbolo="BTCUSDT", ler=urllib.request.urlopen):
+    """Um dia por linha: preço do perpétuo, funding do dia e contratos em aberto no fim do dia."""
+    dias = todos_os_dias(inicio, fim)
+    meses = sorted({d[:7] for d in dias})
+    dia_de = lambda ms: datetime.fromtimestamp(int(ms) / 1000, UTC).date().isoformat()
+    pedir = lambda url: tabela_zip(url, ler)
+    with ThreadPoolExecutor(24) as grupo:
+        mensal = lambda tipo, fim_nome: [x for lote in grupo.map(pedir, [f"{ARQUIVOS}/monthly/{tipo}/{simbolo}/{fim_nome.format(m)}.zip" for m in meses]) for x in lote]
+        preco = {dia_de(x["open_time"]): x for x in mensal("klines", f"1d/{simbolo}-1d-{{}}")}
+        funding = {}
+        for x in mensal("fundingRate", f"{simbolo}-fundingRate-{{}}"):
+            funding.setdefault(dia_de(x["calc_time"]), []).append(float(x["last_funding_rate"]))
+        medidas = grupo.map(pedir, [f"{ARQUIVOS}/daily/metrics/{simbolo}/{simbolo}-metrics-{d}.zip" for d in dias])
+        # A fonte às vezes grava zero no lugar da medida: vale a última que for maior que zero
+        validas = {d: [(x["create_time"], float(x["sum_open_interest"])) for x in m if float(x["sum_open_interest"]) > 0] for d, m in zip(dias, medidas)}
+    if any(d not in preco or len(funding.get(d, [])) < 3 or not validas[d] for d in dias):
+        raise SystemExit("Falta preço, funding ou contratos em aberto em algum dia. Nada foi gravado.")
+    linhas = [
+        [d, *(float(preco[d][c]) for c in ("open", "high", "low", "close")), round(sum(funding[d]), 10), max(validas[d])[1]]
+        for d in dias
+    ]
+    colunas = [
+        *COLUNAS[:5],
+        ("funding", "numero", "fração", "Soma das taxas de funding do dia, em geral três. Positiva: o comprado paga ao vendido"),
+        ("em_aberto", "numero", "BTC", "Contratos em aberto na última medida válida do dia"),
+    ]
+    return linhas, colunas, {
+        "nome": f"{simbolo} perpétuo, um dia por linha, {inicio} a {fim}",
+        "origem": f"{ARQUIVOS}: klines, fundingRate e metrics",
+        "licenca": DA_BINANCE,
+        "limitacoes": "Uma exchange só. Traz o preço negociado, e a exchange liquida pelo preço de marcação. O funding é a soma do dia, e a cobrança usa o preço de cada horário. Os contratos em aberto não dizem quem está comprado",
+    }
+
+
+def profundidade(dias=("2025-10-09", "2025-10-10"), simbolo="BTCUSDT", ler=urllib.request.urlopen):
+    """A primeira foto de cada minuto: quanto havia no livro até 1%, 2%... de distância do preço."""
+    linhas = []
+    for d in dias:
+        fotos = {}
+        for x in tabela_zip(f"{ARQUIVOS}/daily/bookDepth/{simbolo}/{simbolo}-bookDepth-{d}.zip", ler):
+            fotos.setdefault(x["timestamp"], {})[int(float(x["percentage"]))] = (float(x["depth"]), float(x["notional"]))
+        vistos = set()
+        for hora in sorted(fotos):
+            if hora[:16] in vistos or not {-1, 1} <= set(fotos[hora]):
+                continue
+            vistos.add(hora[:16])
+            f = fotos[hora]
+            linhas.append([hora[:16], *(round(f[k][1] / 1e6, 4) if k in f else "" for k in (-5, -2, -1, 1, 2, 5))])
+        if len(vistos) < 1300:
+            raise SystemExit(f"Só há {len(vistos)} minutos em {d}. Nada foi gravado.")
+    colunas = [
+        ("minuto", "data", "UTC", "Minuto da foto"),
+        *((f"{'compra' if k < 0 else 'venda'}_{abs(k)}", "numero", "milhões de USDT", f"{'Compras' if k < 0 else 'Vendas'} no livro até {abs(k)}% de distância do preço") for k in (-5, -2, -1, 1, 2, 5)),
+    ]
+    return linhas, colunas, {
+        "nome": f"Profundidade do livro do {simbolo} perpétuo, {' e '.join(dias)}",
+        "origem": f"{ARQUIVOS}/daily/bookDepth",
+        "licenca": DA_BINANCE,
+        "limitacoes": "Uma foto por minuto, de uma exchange. Na tarde de 10/10, o lado das compras ficou travado em um valor que não combina com o preço: não use esse trecho. Não mostra ordens escondidas nem o que saiu do livro entre duas fotos",
+    }
+
+
+def cesta(inicio="2021-01-01", fim="2025-12-31", simbolos=None, ler=urllib.request.urlopen):
+    """Quatro moedas e quatro papéis da B3 na mesma tabela. Os papéis vêm com abertura, máxima e mínima ajustadas por dividendo."""
+    linhas = []
+    for s in simbolos or CESTA:
+        if s.endswith(".SA"):
+            lote = buscar_acao(s, inicio, fim, ler)
+            conferir_pregoes(lote, inicio, fim)
+            lote = [[d, s[:-3], *(round(v * aj / f, 6) for v in (a, mx, mn, f)), vol] for d, a, mx, mn, f, aj, vol in lote]
+        else:
+            lote = buscar(s, inicio, fim, ler)
+            conferir_dias(lote, inicio, fim)
+            lote = [[x[0], s[:-4], *x[1:]] for x in lote]
+        linhas += lote
+    colunas = [
+        ("data", "data", "UTC ou Brasília", "Dia do candle: horário mundial nas moedas, pregão da B3 nos papéis"),
+        ("ativo", "texto", "nome", "BTC, ETH, SOL e BNB em USDT. PETR4, VALE3, ITUB4 e BOVA11 em R$"),
+        *((n, "numero", "USDT ou R$", d + ". Nos papéis, ajustado por dividendo") for n, _, _, d in COLUNAS[1:5]),
+        ("volume", "numero", "unidades", "Quantidade negociada no dia"),
+    ]
+    return linhas, colunas, {
+        "nome": f"Cesta de quatro moedas e quatro papéis da B3, {inicio} a {fim}",
+        "origem": f"{ENDERECO} e {YAHOO}",
+        "licenca": "Moedas: " + DA_BINANCE + ". Papéis: do Yahoo Finance, sem licença para distribuir",
+        "limitacoes": "Oito ativos grandes, escolhidos hoje, que continuam existindo. O preço ajustado muda quando sai dividendo novo",
+    }
+
+
+def ipca(inicio="2021-01-01", fim="2025-12-31", ler=urllib.request.urlopen):
+    """O IPCA de cada mês, com o dia em que o IBGE publicou."""
+    br = lambda d: "/".join(reversed(d.split("-")))
+    us = lambda d: f"{d[5:7]}/{d[8:]}/{d[:4]}"
+    ate = (date.fromisoformat(fim) + timedelta(45)).isoformat()
+    with ler(f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial={br(inicio)}&dataFinal={br(fim)}", timeout=30) as r:
+        valores = {f"{x['data'][6:]}-{x['data'][3:5]}": float(x["valor"]) for x in json.load(r)}
+    with ler(f"https://servicodados.ibge.gov.br/api/v3/calendario/9256?qtd=200&de={us(inicio)}&ate={us(ate)}", timeout=30) as r:
+        saiu = {}
+        for x in json.load(r)["items"]:
+            mes = f"{x['ano_referencia_inicio']}-{x['mes_referencia_inicio']:02d}"
+            saiu[mes] = "-".join(reversed(x["data_divulgacao"][:10].split("/")))
+    meses = sorted({d[:7] for d in todos_os_dias(inicio, fim)})
+    faltam = [m for m in meses if m not in valores or m not in saiu]
+    if faltam or any(not f"{m}-28" < saiu[m] for m in meses):
+        raise SystemExit(f"Falta valor ou data de publicação: {faltam}. Nada foi gravado.")
+    colunas = [
+        ("mes", "data", "mês", "Primeiro dia do mês a que a inflação se refere"),
+        ("ipca", "numero", "%", "Variação do IPCA no mês"),
+        ("publicado_em", "data", "Brasília", "Dia em que o IBGE publicou o número, às 9h"),
+    ]
+    return [[f"{m}-01", valores[m], saiu[m]] for m in meses], colunas, {
+        "nome": f"IPCA mensal com a data de publicação, {inicio} a {fim}",
+        "origem": "Banco Central, série 433, e calendário de divulgações do IBGE",
+        "licenca": "Dado público oficial. Os termos de distribuição não foram confirmados, por isso ele não vem pronto",
+        "limitacoes": "A data é a do calendário do IBGE. O número do IPCA não costuma ser revisado, o que não vale para outros índices",
+    }
+
+
+ESPECIAIS = {
+    "btc-perpetuo-1d-2023-2025": (perpetuo, True),
+    "btc-profundidade-2025-10": (profundidade, True),
+    "cesta-1d-2021-2025": (cesta, True),
+    "ipca-2021-2025": (ipca, False),
+}
+
+
+def baixar_especial(nome: str) -> None:
+    funcao, vies = ESPECIAIS[nome]
+    linhas, colunas, extra = funcao()
+    pasta = PASTA / nome
+    pasta.mkdir(parents=True, exist_ok=True)
+    arquivo = pasta / "tabela.csv"
+    with arquivo.open("w", newline="", encoding="utf-8") as f:
+        csv.writer(f, lineterminator="\n").writerows([[c[0] for c in colunas], *linhas])
+    ficha = {
+        "versao": "1.0",
+        "criado_em": date.today().isoformat(),
+        **extra,
+        "origem": f"{extra['origem']}, coletado em {date.today().isoformat()}",
+        "pode_distribuir": "nao",
+        "arquivo": arquivo.name,
+        "sha256": hashlib.sha256(arquivo.read_bytes()).hexdigest(),
+        "linhas": len(linhas),
+        "colunas": [dict(zip(("nome", "tipo", "unidade", "descricao"), c)) for c in colunas],
+        "vies_de_sobrevivencia": vies,
+    }
+    (pasta / "ficha.json").write_text(json.dumps(ficha, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"{len(linhas)} linhas gravadas em {pasta}")
+
+
 def main() -> None:
-    if len(sys.argv) != 2 or sys.argv[1] not in CATALOGO:
-        raise SystemExit("Diga qual dado baixar: " + ", ".join(CATALOGO))
+    if len(sys.argv) != 2 or sys.argv[1] not in {**CATALOGO, **ESPECIAIS}:
+        raise SystemExit("Diga qual dado baixar: " + ", ".join([*CATALOGO, *ESPECIAIS]))
     nome = sys.argv[1]
+    if nome in ESPECIAIS:
+        return baixar_especial(nome)
     simbolo, inicio, fim, *hora = CATALOGO[nome]
     acao = simbolo.endswith(".SA")
     colunas = COLUNAS_ACAO if acao else COLUNAS_HORA if hora else COLUNAS

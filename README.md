@@ -9,12 +9,17 @@ Precisa de uma conta Google. Clique, rode a primeira célula e siga o caderno.
 | Caderno | |
 |---|---|
 | Álgebra Linear: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-algebra-linear.ipynb) |
+| Backtesting, Custos e Métricas: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-backtesting-custos-e-metricas.ipynb) |
 | Cálculo e Otimização: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-calculo-e-otimizacao.ipynb) |
 | Dados Financeiros: da Fonte ao Dataset: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-dados-financeiros.ipynb) |
+| Derivativos e Mercado Cripto: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-derivativos-e-mercado-cripto.ipynb) |
 | Distribuições e Processos Aleatórios: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-distribuicoes-e-processos.ipynb) |
 | Estatística: Estimar e Testar: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-estatistica-estimar-e-testar.ipynb) |
+| Fundamentos Econômicos: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-fundamentos-economicos.ipynb) |
 | Matemática dos Retornos: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-matematica-dos-retornos.ipynb) |
 | Método de Pesquisa Quantitativa: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-metodo-de-pesquisa.ipynb) |
+| Microestrutura: Livro, Fluxo e Custos: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-microestrutura.ipynb) |
+| Price Action Quantitativo: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-price-action-quantitativo.ipynb) |
 | Probabilidade e Simulação: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-probabilidade-e-simulacao.ipynb) |
 | Python Científico: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-python-cientifico.ipynb) |
 | Regressão e Reamostragem: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-regressao-e-reamostragem.ipynb) |
@@ -31,6 +36,16 @@ Precisa de uma conta Google. Clique, rode a primeira célula e siga o caderno.
 | AP10. O protocolo antes do dado | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP10-protocolo-antes-do-dado.ipynb) |
 | AP11. Fatos conhecidos dos retornos | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP11-fatos-dos-retornos.ipynb) |
 | AP12. Previsão contra palpite ingênuo | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP12-previsao-contra-palpite.ipynb) |
+| AP13. Perpétuo ou à vista por 90 dias | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP13-perpetuo-ou-a-vista.ipynb) |
+| AP14. Funding e contratos em aberto | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP14-funding-e-contratos-em-aberto.ipynb) |
+| AP15. O balanço na data certa | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP15-o-balanco-na-data-certa.ipynb) |
+| AP16. Desbloqueio de tokens (opcional) | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP16-desbloqueio-de-tokens.ipynb) |
+| AP17. Quanto custa esta ordem? | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP17-quanto-custa-esta-ordem.ipynb) |
+| AP18. Cancelamento suspeito ou normal? | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP18-cancelamento-suspeito-ou-normal.ipynb) |
+| AP19. O suporte segura? | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP19-o-suporte-segura.ipynb) |
+| AP20. Rompimento com volume continua mais? | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP20-rompimento-com-volume-continua-mais.ipynb) |
+| AP21. Rompimento com custos | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP21-rompimento-com-custos.ipynb) |
+| AP22. Reversão à média | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP22-reversao-a-media.ipynb) |
 | AP53. O dia que a normal dizia impossível | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP53-o-dia-impossivel.ipynb) |
 | AP57. Quanto disto é só o mercado? | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP57-so-o-mercado.ipynb) |
 
@@ -80,6 +95,11 @@ Alguns cadernos usam preços reais, que não podemos distribuir. Você baixa dir
 .venv/bin/python dados/baixar.py btc-1h-2025
 .venv/bin/python dados/baixar.py petr4-1d-2021-2025
 .venv/bin/python dados/baixar.py bova11-1d-2021-2025
+.venv/bin/python dados/baixar.py btc-perpetuo-1d-2023-2025
+.venv/bin/python dados/baixar.py btc-profundidade-2025-10
+.venv/bin/python dados/baixar.py arb-1d-2023-2025
+.venv/bin/python dados/baixar.py ipca-2021-2025
+.venv/bin/python dados/baixar.py cesta-1d-2021-2025
 ```
 
 O primeiro é o do Bitcoin, usado em quase todos. Os outros são de poucos cadernos, e cada caderno diz de qual precisa.
