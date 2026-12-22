@@ -1,0 +1,27 @@
+{
+  "nome": "Preços simulados",
+  "versao": "1.0",
+  "criado_em": "2026-12-22",
+  "origem": "Gerado por gerar.py. Retorno logarítmico normal, média 0.0, desvio 0.02 por dia, semente 20261222",
+  "licenca": "Feito pela MuziTrade. Sem dado de terceiros",
+  "pode_distribuir": "sim",
+  "arquivo": "precos.csv",
+  "sha256": "4add2634ff5b4e6fb7f704a83378fd4505d69ebdae5ec182f9348f72fc540924",
+  "linhas": 500,
+  "colunas": [
+    {
+      "nome": "dia",
+      "tipo": "inteiro",
+      "unidade": "dias",
+      "descricao": "Contagem a partir de zero"
+    },
+    {
+      "nome": "preco",
+      "tipo": "numero",
+      "unidade": "unidades de moeda",
+      "descricao": "Preço de fechamento sorteado, começa em 100"
+    }
+  ],
+  "limitacoes": "Não é um ativo real. Não tem quedas extremas, períodos calmos e agitados nem custos",
+  "vies_de_sobrevivencia": false
+}

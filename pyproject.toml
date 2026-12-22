@@ -1,0 +1,13 @@
+# Instala o muzilab junto com as bibliotecas (a linha "-e ." do requisitos.txt). Sem isso, um caderno aberto na
+# pasta cadernos/ não encontra o código de apoio, porque o Jupyter roda cada caderno na pasta em que ele está.
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "muzilab"
+version = "1.0"
+requires-python = ">=3.12"
+
+[tool.setuptools]
+packages = ["muzilab"]

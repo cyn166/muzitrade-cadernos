@@ -1,0 +1,72 @@
+# Cadernos do MuziTrade Laboratório
+
+Os exercícios práticos do curso, para abrir no navegador ou no seu computador. As aulas ficam em [muzi.cynant.com.br](https://muzi.cynant.com.br).
+
+## No navegador, sem instalar nada
+
+Precisa de uma conta Google. Clique, rode a primeira célula e siga o caderno.
+
+| Caderno | |
+|---|---|
+| AP01. Perda e recuperação | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP01-perda-e-recuperacao.ipynb) |
+| AP02. O relatório que roda em outra máquina | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP02-relatorio-que-roda.ipynb) |
+| AP03. O caminho de uma ordem | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP03-o-caminho-de-uma-ordem.ipynb) |
+
+O Google avisa que o caderno não foi feito por ele. É normal: clique em executar assim mesmo.
+
+O que você escreve some quando fecha a página. Para guardar, use **Arquivo > Salvar uma cópia no Drive**. A cópia é pequena e fica só na sua conta.
+
+## No seu computador
+
+Precisa do Python 3.12 ou mais novo. É a mesma preparação do módulo Ambiente e Método de Estudo, agora com as versões certas de cada biblioteca. Baixe esta pasta e abra o terminal **dentro dela**.
+
+No Mac e no Linux:
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requisitos.txt
+.venv/bin/jupyter lab
+```
+
+No Windows:
+
+```
+py -m venv .venv
+.venv\Scripts\python -m pip install -r requisitos.txt
+.venv\Scripts\jupyter lab
+```
+
+Se um caderno disser `No module named 'muzilab'`, a instalação não foi feita dentro desta pasta. Volte ao terminal, entre nela e repita o segundo comando.
+
+## O que tem em cada pasta
+
+| Pasta | Conteúdo |
+|---|---|
+| `cadernos/` | Um caderno por aplicação. Comece pelo que a aula indicar |
+| `dados/` | Um dado por pasta, com a ficha que diz a origem e os limites |
+| `muzilab/` | Código de apoio: abrir dado, sortear e conferir a sua resposta |
+| `testes/` | A conferência automática |
+
+## Baixar os preços do Bitcoin
+
+Alguns cadernos usam preços reais, que não podemos distribuir. Você baixa direto da fonte, uma vez só:
+
+```bash
+.venv/bin/python dados/baixar.py btc-1d-2021-2025
+```
+
+No Windows, troque `.venv/bin/python` por `.venv\Scripts\python`. A licença desses dados não permite uso comercial. Ela está na ficha criada junto com o arquivo.
+
+## Conferir tudo
+
+```bash
+.venv/bin/python -m pytest
+```
+
+Os cadernos das aplicações vêm com espaços para você preencher. Até lá, a conferência deles mostra "falta fazer". Isso não é erro.
+
+## Um combinado
+
+Tente antes de ver a solução. O que fica da aplicação é a tentativa.
+
+Quando terminar, volte ao capítulo da aplicação no site e faça a entrega: marque o que você fez e escreva a sua conclusão. A solução comentada abre em seguida.

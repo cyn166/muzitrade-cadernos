@@ -1,0 +1,7 @@
+.venv/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+# Dado que cada um baixa por conta própria: a licença não deixa distribuir.
+dados/baixados/
