@@ -127,6 +127,7 @@ def conferir_dias(linhas: list[list], inicio: str, fim: str) -> None:
 
 # Dados com formato próprio: cada função devolve (linhas, colunas, ficha).
 ARQUIVOS = "https://data.binance.vision/data/futures/um"
+DERIBIT = "https://www.deribit.com/api/v2/public/get_volatility_index_data"
 DA_BINANCE = "CC BY-NC-SA 4.0, sem uso comercial. Termos: https://data.binance.vision/Binance_Vision-Terms_of_Use.pdf"
 CESTA = ["BTCUSDT", "ETHUSDT", "SOLUSDT", "BNBUSDT", "PETR4.SA", "VALE3.SA", "ITUB4.SA", "BOVA11.SA"]
 
@@ -309,12 +310,44 @@ def ipca(inicio="2021-01-01", fim="2025-12-31", ler=urllib.request.urlopen):
     }
 
 
+def volatilidade_implicita(inicio="2016-01-01", fim="2025-12-31", ler=urllib.request.urlopen):
+    """A volatilidade que as opções cobram: VIX (bolsa americana) e DVOL (Bitcoin), em % ao ano. O DVOL começa quando a Deribit passou a publicar."""
+    vix = [x[:5] for x in buscar_acao("%5EVIX", inicio, fim, ler)]
+    conferir_pregoes(vix, inicio, fim)
+    ms = lambda d: int(datetime.fromisoformat(d).replace(tzinfo=UTC).timestamp() * 1000)
+    dias, ate = {}, ms(fim)
+    while ate is not None:
+        url = f"{DERIBIT}?currency=BTC&start_timestamp={ms(inicio)}&end_timestamp={ate}&resolution=1D"
+        with ler(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30) as r:
+            lote = json.load(r)["result"]
+        for t, *valores in lote["data"]:
+            dias[datetime.fromtimestamp(t / 1000, UTC).date().isoformat()] = valores
+        seguinte = lote.get("continuation")
+        if seguinte is not None and seguinte >= ate:
+            raise SystemExit("A Deribit devolveu a mesma página duas vezes. Nada foi gravado.")
+        ate = seguinte
+    dvol = [[d, *dias[d]] for d in sorted(dias)]
+    conferir_dias(dvol, dvol[0][0] if dvol else inicio, fim)
+    colunas = [
+        ("data", "data", "dia do mercado", "Pregão americano no VIX. Dia no horário mundial no DVOL"),
+        ("indice", "texto", "nome", "VIX, das opções do S&P 500, ou DVOL, das opções de Bitcoin"),
+        *((n, "numero", "% ao ano", d.replace("preço", "valor")) for n, _, _, d in COLUNAS[1:5]),
+    ]
+    return [[x[0], n, *x[1:]] for n, lote in (("VIX", vix), ("DVOL", dvol)) for x in lote], colunas, {
+        "nome": f"Volatilidade implícita da bolsa americana e do Bitcoin, {inicio} a {fim}",
+        "origem": f"{YAHOO}/%5EVIX e {DERIBIT}",
+        "licenca": "VIX: índice da Cboe, mostrado pelo Yahoo Finance, sem licença para distribuir. DVOL: índice da Deribit. Só para uso próprio",
+        "limitacoes": "Os dois olham os 30 dias seguintes. O VIX é do S&P 500, e não do fundo SPY. O DVOL só existe a partir de 2021 e vem de uma exchange",
+    }
+
+
 ESPECIAIS = {
     "btc-perpetuo-1d-2023-2025": (perpetuo, True),
     "btc-profundidade-2025-10": (profundidade, True),
     "cesta-1d-2021-2025": (cesta, True),
     "ipca-2021-2025": (ipca, False),
     "mercados-1d-2016-2025": (mercados, True),
+    "volatilidade-implicita-1d-2016-2025": (volatilidade_implicita, False),
 }
 
 

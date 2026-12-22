@@ -46,6 +46,7 @@ Fica no git só dado com `pode_distribuir: "sim"`. Os outros, como os da Binance
 | `arb-1d-2023-2025` | O token Arbitrum (ARB) em dólar, um candle por dia. Usado na AP16 | A mesma |
 | `ipca-2021-2025` | A inflação de cada mês, com o dia em que o IBGE publicou. Usado na AP15 | Banco Central e IBGE. Veja a ficha que vem com o arquivo |
 | `cesta-1d-2021-2025` | Quatro moedas e quatro papéis da B3 na mesma tabela. Usado da AP19 à AP22 | Da Binance e do Yahoo Finance, para uso pessoal |
-| `mercados-1d-2016-2025` | Moedas, ações e fundos do Brasil e dos Estados Unidos, 26 ativos em dez anos, na mesma tabela. Usado da AP25 à AP31. Demora cerca de um minuto | A mesma |
+| `mercados-1d-2016-2025` | Moedas, ações e fundos do Brasil e dos Estados Unidos, 26 ativos em dez anos, na mesma tabela. Usado da AP25 à AP33. Demora cerca de um minuto | A mesma |
+| `volatilidade-implicita-1d-2016-2025` | Dois índices de volatilidade implícita, em % ao ano: o VIX, da bolsa americana, de 2016 a 2025, e o DVOL, do Bitcoin, de março de 2021 a 2025. Usado no livro Volatilidade e Regimes de Mercado | Yahoo Finance e Deribit |
 
 Para baixar, com o ambiente pronto: `.venv/bin/python dados/baixar.py btc-1d-2021-2025`, com o nome do dado no fim. O programa grava o arquivo e a ficha em `dados/baixados/`.

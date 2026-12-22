@@ -142,3 +142,20 @@ def test_mercados_marca_o_grupo_e_comeca_na_estreia_da_moeda(monkeypatch):
     linhas, colunas, _ = baixar.mercados("2021-01-04", "2021-01-05", {"cripto": ["XUSDT"], "acao_br": ["ABCD4.SA"]})
     assert linhas == [["2021-01-05", "X", "cripto", 1, 3, 1, 2, 9], ["2021-01-04", "ABCD4", "acao_br", 5, 6, 4, 5, 100]]
     assert len(colunas) == len(linhas[0])
+
+
+def test_volatilidade_implicita_junta_as_paginas_e_os_dois_indices(monkeypatch):
+    monkeypatch.setattr(baixar, "buscar_acao", lambda s, i, f, ler: [["2021-04-01", 17, 19, 16, 18, 18, 0], ["2021-04-02", 18, 19, 17, 17, 17, 0]])
+    ms = lambda d: int(datetime.fromisoformat(d).replace(tzinfo=UTC).timestamp() * 1000)
+    paginas = {ms("2021-04-02"): ([[ms("2021-04-02"), 60, 62, 59, 61]], ms("2021-04-01")), ms("2021-04-01"): ([[ms("2021-04-01"), 58, 61, 57, 60]], None)}
+
+    def ler(pedido, timeout):
+        dado, seguinte = paginas[int(pedido.full_url.split("end_timestamp=")[1].split("&")[0])]
+        return io.BytesIO(json.dumps({"result": {"data": dado, "continuation": seguinte}}).encode())
+
+    linhas, colunas, _ = baixar.volatilidade_implicita("2021-04-01", "2021-04-02", ler)
+    assert linhas == [["2021-04-01", "VIX", 17, 19, 16, 18], ["2021-04-02", "VIX", 18, 19, 17, 17], ["2021-04-01", "DVOL", 58, 61, 57, 60], ["2021-04-02", "DVOL", 60, 62, 59, 61]]
+    assert len(colunas) == len(linhas[0])
+    paginas[ms("2021-04-01")] = ([], ms("2021-04-01"))
+    with pytest.raises(SystemExit):
+        baixar.volatilidade_implicita("2021-04-01", "2021-04-02", ler)

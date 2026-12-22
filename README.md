@@ -28,6 +28,7 @@ Precisa de uma conta Google. Clique, rode a primeira célula e siga o caderno.
 | Regressão e Reamostragem: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-regressao-e-reamostragem.ipynb) |
 | Séries Temporais: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-series-temporais.ipynb) |
 | Validação, Robustez e Vieses: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-validacao-robustez-e-vieses.ipynb) |
+| Volatilidade e Regimes de Mercado: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-volatilidade-e-regimes.ipynb) |
 | AP01. Perda e recuperação | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP01-perda-e-recuperacao.ipynb) |
 | AP02. O relatório que roda em outra máquina | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP02-relatorio-que-roda.ipynb) |
 | AP03. O caminho de uma ordem | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP03-o-caminho-de-uma-ordem.ipynb) |
@@ -59,6 +60,8 @@ Precisa de uma conta Google. Clique, rode a primeira célula e siga o caderno.
 | AP29. Tendência no semanal, em muitos ativos | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP29-tendencia-no-semanal.ipynb) |
 | AP30. O preço de esperar | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP30-o-preco-de-esperar.ipynb) |
 | AP31. Mesma regra, mercados diferentes | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP31-mesma-regra-outros-mercados.ipynb) |
+| AP32. GARCH ou média móvel da volatilidade? | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP32-garch-ou-media-movel.ipynb) |
+| AP33. O regime percebido a tempo | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP33-regime-percebido-a-tempo.ipynb) |
 | AP53. O dia que a normal dizia impossível | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP53-o-dia-impossivel.ipynb) |
 | AP57. Quanto disto é só o mercado? | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP57-so-o-mercado.ipynb) |
 
@@ -114,6 +117,7 @@ Alguns cadernos usam preços reais, que não podemos distribuir. Você baixa dir
 .venv/bin/python dados/baixar.py ipca-2021-2025
 .venv/bin/python dados/baixar.py cesta-1d-2021-2025
 .venv/bin/python dados/baixar.py mercados-1d-2016-2025
+.venv/bin/python dados/baixar.py volatilidade-implicita-1d-2016-2025
 ```
 
 O primeiro é o do Bitcoin, usado em quase todos. Os outros são de poucos cadernos, e cada caderno diz de qual precisa.
