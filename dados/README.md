@@ -29,6 +29,7 @@ Fica no git só dado com `pode_distribuir: "sim"`. Os outros, como os da Binance
 | `livro-simulado` | 240 fotos sorteadas de um livro de ofertas, uma por minuto. Usado na AP17 | Feito pela MuziTrade |
 | `ordens-simuladas` | Uma hora de ordens sorteadas, com a hora em que entraram e saíram. Usado na AP18 | Feito pela MuziTrade |
 | `negocios-simulados` | Os negócios da mesma hora, com o lado de quem teve pressa. Usado na AP18 | Feito pela MuziTrade |
+| `empresas-simuladas` | Preços sorteados de empresas inventadas, com defeitos postos de propósito. Usado na AP23 | Feito pela MuziTrade |
 
 ## O que se baixa
 
@@ -45,5 +46,6 @@ Fica no git só dado com `pode_distribuir: "sim"`. Os outros, como os da Binance
 | `arb-1d-2023-2025` | O token Arbitrum (ARB) em dólar, um candle por dia. Usado na AP16 | A mesma |
 | `ipca-2021-2025` | A inflação de cada mês, com o dia em que o IBGE publicou. Usado na AP15 | Banco Central e IBGE. Veja a ficha que vem com o arquivo |
 | `cesta-1d-2021-2025` | Quatro moedas e quatro papéis da B3 na mesma tabela. Usado da AP19 à AP22 | Da Binance e do Yahoo Finance, para uso pessoal |
+| `mercados-1d-2016-2025` | Moedas, ações e fundos do Brasil e dos Estados Unidos, 26 ativos em dez anos, na mesma tabela. Usado da AP25 à AP31. Demora cerca de um minuto | A mesma |
 
 Para baixar, com o ambiente pronto: `.venv/bin/python dados/baixar.py btc-1d-2021-2025`, com o nome do dado no fim. O programa grava o arquivo e a ficha em `dados/baixados/`.

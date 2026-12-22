@@ -1,0 +1,57 @@
+{
+  "nome": "Trinta empresas sorteadas, com lucro e data de publicação",
+  "versao": "1.0",
+  "criado_em": "2026-12-22",
+  "origem": "Sorteado pela MuziTrade, com semente fixa",
+  "licenca": "Feito pela MuziTrade. Sem dado de terceiros",
+  "pode_distribuir": "sim",
+  "arquivo": "tabela.csv",
+  "sha256": "e92d65d679d4fd03c9e8347bfefb54dc8426a5087f8380c8c8e8727c98c90ace",
+  "linhas": 27204,
+  "colunas": [
+    {
+      "nome": "data",
+      "tipo": "data",
+      "unidade": "dia útil",
+      "descricao": "Dia do pregão"
+    },
+    {
+      "nome": "empresa",
+      "tipo": "texto",
+      "unidade": "código",
+      "descricao": "Código inventado da empresa"
+    },
+    {
+      "nome": "abertura",
+      "tipo": "numero",
+      "unidade": "R$",
+      "descricao": "Primeiro preço do dia, como foi negociado"
+    },
+    {
+      "nome": "fechamento",
+      "tipo": "numero",
+      "unidade": "R$",
+      "descricao": "Último preço do dia, como foi negociado"
+    },
+    {
+      "nome": "desdobramento",
+      "tipo": "inteiro",
+      "unidade": "ações",
+      "descricao": "Quantas ações de hoje equivalem a uma do começo"
+    },
+    {
+      "nome": "lucro_subiu",
+      "tipo": "inteiro",
+      "unidade": "0 ou 1",
+      "descricao": "1 quando o lucro do trimestre subiu"
+    },
+    {
+      "nome": "publicado_em",
+      "tipo": "data",
+      "unidade": "dia útil",
+      "descricao": "Dia em que o lucro do trimestre saiu, antes da abertura"
+    }
+  ],
+  "limitacoes": "Não são empresas reais. Como em um arquivo de verdade, pode haver erro de digitação, e quem sai da bolsa para de ter linhas",
+  "vies_de_sobrevivencia": false
+}

@@ -239,6 +239,47 @@ def cesta(inicio="2021-01-01", fim="2025-12-31", simbolos=None, ler=urllib.reque
     }
 
 
+MERCADOS = {
+    "cripto": ["BTCUSDT", "ETHUSDT", "BNBUSDT", "LTCUSDT", "XRPUSDT", "ADAUSDT"],
+    "acao_br": ["PETR4.SA", "VALE3.SA", "ITUB4.SA", "BBAS3.SA", "ABEV3.SA", "WEGE3.SA"],
+    "etf_br": ["BOVA11.SA", "SMAL11.SA", "IVVB11.SA"],
+    "acao_eua": ["AAPL", "MSFT", "JPM", "XOM", "KO", "WMT"],
+    "etf_eua": ["SPY", "QQQ", "EEM", "GLD", "TLT"],
+}
+
+
+def mercados(inicio="2016-01-01", fim="2025-12-31", grupos=None, ler=urllib.request.urlopen):
+    """Cripto, Brasil e Estados Unidos na mesma tabela, em dez anos. Cada moeda começa quando o par abriu na exchange."""
+    linhas, pedidos = [], [(g, s) for g, lista in (grupos or MERCADOS).items() for s in lista]
+
+    def um(pedido):
+        grupo, s = pedido
+        if s.endswith("USDT"):
+            lote = buscar(s, inicio, fim, ler)
+            conferir_dias(lote, lote[0][0] if lote else inicio, fim)
+            return [[x[0], s[:-4], grupo, *x[1:]] for x in lote]
+        lote = buscar_acao(s, inicio, fim, ler)
+        conferir_pregoes(lote, inicio, fim)
+        return [[d, s.removesuffix(".SA"), grupo, *(round(v * aj / f, 6) for v in (a, mx, mn, f)), vol] for d, a, mx, mn, f, aj, vol in lote]
+
+    with ThreadPoolExecutor(4) as fila:
+        for lote in fila.map(um, pedidos):
+            linhas += lote
+    colunas = [
+        ("data", "data", "dia do mercado", "Dia do candle: horário mundial nas moedas, pregão da bolsa nos papéis"),
+        ("ativo", "texto", "nome", "Código do ativo, sem o sufixo da fonte"),
+        ("grupo", "texto", "nome", "cripto, acao_br, etf_br, acao_eua ou etf_eua"),
+        *((n, "numero", "USDT, R$ ou US$", d + ". Nos papéis, ajustado por dividendo") for n, _, _, d in COLUNAS[1:5]),
+        ("volume", "numero", "unidades", "Quantidade negociada no dia"),
+    ]
+    return linhas, colunas, {
+        "nome": f"Cripto, Brasil e Estados Unidos, {inicio} a {fim}",
+        "origem": f"{ENDERECO} e {YAHOO}",
+        "licenca": "Moedas: " + DA_BINANCE + ". Papéis: do Yahoo Finance, sem licença para distribuir",
+        "limitacoes": "Ativos grandes, escolhidos hoje, que continuam existindo. Cada grupo está na sua moeda e no seu calendário. O preço ajustado muda quando sai dividendo novo",
+    }
+
+
 def ipca(inicio="2021-01-01", fim="2025-12-31", ler=urllib.request.urlopen):
     """O IPCA de cada mês, com o dia em que o IBGE publicou."""
     br = lambda d: "/".join(reversed(d.split("-")))
@@ -273,6 +314,7 @@ ESPECIAIS = {
     "btc-profundidade-2025-10": (profundidade, True),
     "cesta-1d-2021-2025": (cesta, True),
     "ipca-2021-2025": (ipca, False),
+    "mercados-1d-2016-2025": (mercados, True),
 }
 
 

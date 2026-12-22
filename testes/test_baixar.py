@@ -134,3 +134,11 @@ def test_cesta_ajusta_os_papeis_e_tira_o_sufixo(monkeypatch):
     linhas, _, _ = baixar.cesta("2021-01-04", "2021-01-05", ["XUSDT", "ABCD4.SA"], fonte([]))
     assert [x[1] for x in linhas] == ["X", "X", "ABCD4"]
     assert linhas[-1] == ["2021-01-04", "ABCD4", 5, 6, 4, 5, 100]
+
+
+def test_mercados_marca_o_grupo_e_comeca_na_estreia_da_moeda(monkeypatch):
+    monkeypatch.setattr(baixar, "buscar", lambda s, i, f, ler: [["2021-01-05", 1, 3, 1, 2, 9]])
+    monkeypatch.setattr(baixar, "buscar_acao", lambda s, i, f, ler: [["2021-01-04", 10, 12, 8, 10, 5, 100]])
+    linhas, colunas, _ = baixar.mercados("2021-01-04", "2021-01-05", {"cripto": ["XUSDT"], "acao_br": ["ABCD4.SA"]})
+    assert linhas == [["2021-01-05", "X", "cripto", 1, 3, 1, 2, 9], ["2021-01-04", "ABCD4", "acao_br", 5, 6, 4, 5, 100]]
+    assert len(colunas) == len(linhas[0])
