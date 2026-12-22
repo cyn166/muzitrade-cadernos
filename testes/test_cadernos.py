@@ -1,4 +1,4 @@
-"""Roda cada caderno do começo ao fim, na pasta em que ele está, como o Jupyter faz, e confere as regras do README."""
+"""Roda cada caderno do começo ao fim, em uma pasta vazia, e confere as regras do README."""
 
 import re
 from pathlib import Path
@@ -13,10 +13,10 @@ PROIBIDO = re.compile(r"/home/|/Users/|[A-Z]:\\|api[_-]?key\s*=|secret\s*=|senha
 
 
 @pytest.mark.parametrize("arquivo", CADERNOS, ids=lambda p: p.stem)
-def test_caderno(arquivo):
+def test_caderno(arquivo, tmp_path):
     caderno = nbformat.read(arquivo, as_version=4)
     codigo = [c for c in caderno.cells if c.cell_type == "code"]
-    assert arquivo.stem == "_modelo" or re.fullmatch(r"AP\d{2}-[a-z0-9-]+", arquivo.stem), "nome fora do padrão"
+    assert arquivo.stem == "_modelo" or re.fullmatch(r"(AP\d{2}|livro)-[a-z0-9-]+", arquivo.stem), "nome fora do padrão"
     assert not any(c.outputs or c.execution_count for c in codigo), "salve o caderno sem resultados"
     assert not any(PROIBIDO.search(c.source) for c in caderno.cells), "caminho pessoal, chave ou senha"
     assert not any("np.random." in c.source for c in codigo), "use sorteio(semente)"
@@ -24,7 +24,10 @@ def test_caderno(arquivo):
     faltam = [d for d in precisa if not (PASTA / "dados" / d / "ficha.json").exists()]
     if faltam:
         pytest.skip(f"falta baixar {', '.join(faltam)} com dados/baixar.py")
-    NotebookClient(caderno, timeout=120, resources={"metadata": {"path": str(arquivo.parent)}}).execute()
+    NotebookClient(caderno, timeout=120, resources={"metadata": {"path": str(tmp_path)}}).execute()
+    # Célula calada parece defeito. Os exemplos tirados do livro ficam como estão lá.
+    mudas = [c.id for c in codigo if not c.outputs and "-codigo-" not in c.id]
+    assert not mudas, f"células que não mostram nada: {mudas}"
 
 
 @pytest.mark.parametrize("arquivo", CADERNOS, ids=lambda p: p.stem)

@@ -8,6 +8,7 @@ Precisa de uma conta Google. Clique, rode a primeira célula e siga o caderno.
 
 | Caderno | |
 |---|---|
+| Python Científico: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-python-cientifico.ipynb) |
 | AP01. Perda e recuperação | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP01-perda-e-recuperacao.ipynb) |
 | AP02. O relatório que roda em outra máquina | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP02-relatorio-que-roda.ipynb) |
 | AP03. O caminho de uma ordem | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP03-o-caminho-de-uma-ordem.ipynb) |
@@ -42,7 +43,7 @@ Se um caderno disser `No module named 'muzilab'`, a instalação não foi feita 
 
 | Pasta | Conteúdo |
 |---|---|
-| `cadernos/` | Um caderno por aplicação. Comece pelo que a aula indicar |
+| `cadernos/` | Um caderno por aplicação e o caderno do livro Python Científico. Comece pelo que a aula indicar |
 | `dados/` | Um dado por pasta, com a ficha que diz a origem e os limites |
 | `muzilab/` | Código de apoio: abrir dado, sortear e conferir a sua resposta |
 | `testes/` | A conferência automática |

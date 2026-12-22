@@ -17,3 +17,13 @@ def conferir(nome: str, valor, esperado, tolerancia: float = 1e-6) -> bool:
             certo = False
     print(f"{'ok         ' if certo else 'confira    '}  {nome}" + ("" if certo else f": deu {valor!r}"))
     return certo
+
+
+def mostrar(**valores) -> None:
+    """Mostra cada resposta com o nome dela. A que ainda está com `...` aparece como `falta preencher`."""
+    for nome, valor in valores.items():
+        if valor is ... or (isinstance(valor, (dict, list)) and not valor):
+            print(f"{nome}: falta preencher")
+        else:
+            texto = str(valor)
+            print(f"{nome}:" + ("\n" if "\n" in texto else " ") + texto)

@@ -1,6 +1,6 @@
 import pytest
 
-from muzilab import conferir
+from muzilab import conferir, mostrar
 
 
 @pytest.mark.parametrize(
@@ -19,3 +19,14 @@ from muzilab import conferir
 def test_conferir(valor, esperado, certo, texto, capsys):
     assert conferir("conta", valor, esperado) is certo
     assert capsys.readouterr().out.startswith(texto)
+
+
+def test_mostrar_diz_o_valor_ou_o_que_falta(capsys):
+    mostrar(ganho=0.25, sobra=..., resultados={}, nenhum=None, zero=0)
+    assert capsys.readouterr().out.splitlines() == [
+        "ganho: 0.25",
+        "sobra: falta preencher",
+        "resultados: falta preencher",
+        "nenhum: None",
+        "zero: 0",
+    ]
