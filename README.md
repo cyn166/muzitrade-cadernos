@@ -104,6 +104,7 @@ Precisa de uma conta Google. Clique, rode a primeira célula e siga o caderno.
 | AP57. Quanto disto é só o mercado? | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP57-so-o-mercado.ipynb) |
 | AP58. O preço de uma opção, por três caminhos | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP58-o-preco-de-uma-opcao.ipynb) |
 | Projeto: Da frase ao teste | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/projeto-da-frase-ao-teste.ipynb) |
+| Projeto: Dossiê de um dia extremo | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/projeto-dossie-evento-extremo.ipynb) |
 | Projeto: O laboratório do acaso | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/projeto-laboratorio-do-acaso.ipynb) |
 | Projeto: Uma estratégia de position trading | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/projeto-position-trading.ipynb) |
 | Projeto: Uma pergunta, um dataset | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/projeto-uma-pergunta-um-dataset.ipynb) |
