@@ -536,16 +536,173 @@ def btc_minuto(mes="2025-10", simbolo="BTCUSDT", ler=urllib.request.urlopen):
     }
 
 
+def dash_topo(dia="2024-03-04", simbolo="DASHUSDT", ler=urllib.request.urlopen):
+    """O topo do livro no fim de cada segundo, com o fluxo de ordens e os negócios daquele segundo."""
+    fotos = tabela_zip(f"{ARQUIVOS}/daily/bookTicker/{simbolo}/{simbolo}-bookTicker-{dia}.zip", ler)
+    negocios = tabela_zip(f"{ARQUIVOS}/daily/aggTrades/{simbolo}/{simbolo}-aggTrades-{dia}.zip", ler)
+    zero = int(datetime.fromisoformat(dia).replace(tzinfo=UTC).timestamp()) * 1000
+    segundo = lambda ms: (int(ms) - zero) // 1000
+    topo, fluxo, compras, vendas = {}, {}, {}, {}
+    antes = None
+    for x in fotos:
+        s = segundo(x["transaction_time"])
+        agora = tuple(float(x[k]) for k in ("best_bid_price", "best_bid_qty", "best_ask_price", "best_ask_qty"))
+        if antes:
+            (pb, qb, pa, qa), (b, v, a, w) = antes, agora
+            soma = v * (b >= pb) - qb * (b <= pb) - w * (a <= pa) + qa * (a >= pa)
+            fluxo[s] = fluxo.get(s, 0.0) + soma
+        topo[s], antes = agora, agora
+    for x in negocios:
+        lado = vendas if x["is_buyer_maker"] == "true" else compras
+        s = segundo(x["transact_time"])
+        lado[s] = lado.get(s, 0.0) + float(x["quantity"])
+    linhas, ultimo = [], None
+    for s in range(86400):
+        ultimo = topo.get(s, ultimo)
+        if ultimo:
+            linhas.append([s, *ultimo, *(round(d.get(s, 0.0), 3) for d in (fluxo, compras, vendas))])
+    if len(linhas) < 86000 or any(x[1] >= x[3] for x in linhas):
+        raise SystemExit("Falta parte do dia, ou a compra passou da venda. Nada foi gravado.")
+    colunas = [
+        ("segundo", "inteiro", "segundos", "Segundos desde a meia-noite, no horário mundial"),
+        ("compra", "numero", "USDT", "Melhor preço de compra no fim do segundo"),
+        ("qtd_compra", "numero", "DASH", "Quantidade nesse preço"),
+        ("venda", "numero", "USDT", "Melhor preço de venda no fim do segundo"),
+        ("qtd_venda", "numero", "DASH", "Quantidade nesse preço"),
+        ("fluxo", "numero", "DASH", "Fluxo de ordens do segundo no topo do livro: o que entrou para comprar menos o que entrou para vender"),
+        ("compras", "numero", "DASH", "Negócios do segundo em que quem comprou teve pressa"),
+        ("vendas", "numero", "DASH", "Negócios do segundo em que quem vendeu teve pressa"),
+    ]
+    return linhas, colunas, {
+        "nome": f"Topo do livro do perpétuo {simbolo}, segundo a segundo, {dia}",
+        "origem": f"{ARQUIVOS}/daily, pastas bookTicker e aggTrades",
+        "licenca": DA_BINANCE,
+        "limitacoes": "Um dia só, de um contrato pequeno. Só o melhor preço de cada lado. O arquivo não diz quem mandou cada ordem",
+    }
+
+
+def ltc_negocios(dia="2025-10-08", simbolo="LTCUSDT", ler=urllib.request.urlopen):
+    """Cada negócio de um dia, com a hora em segundos e o lado de quem teve pressa."""
+    with ler(f"{ARQUIVO_PRONTO}/daily/aggTrades/{simbolo}/{simbolo}-aggTrades-{dia}.zip", timeout=60) as r:
+        pacote = zipfile.ZipFile(io.BytesIO(r.read()))
+    zero = datetime.fromisoformat(dia).replace(tzinfo=UTC).timestamp()
+    linhas = []
+    for x in csv.reader(io.TextIOWrapper(pacote.open(pacote.namelist()[0]), encoding="utf-8")):
+        if x[0].isdigit():
+            hora = int(x[5]) / (1e6 if len(x[5]) > 14 else 1e3) - zero
+            linhas.append([round(hora, 6), float(x[1]), float(x[2]), "venda" if x[6].lower() == "true" else "compra"])
+    if len(linhas) < 1000 or any(a[0] > b[0] for a, b in zip(linhas, linhas[1:])) or linhas[-1][0] >= 86400:
+        raise SystemExit("Os negócios vieram fora de ordem ou de outro dia. Nada foi gravado.")
+    colunas = [
+        ("segundo", "numero", "segundos", "Segundos desde a meia-noite, no horário mundial"),
+        ("preco", "numero", "USDT", "Preço do negócio"),
+        ("quantidade", "numero", "LTC", "Quantidade negociada"),
+        ("agressor", "texto", "compra ou venda", "Lado de quem teve pressa"),
+    ]
+    return linhas, colunas, {
+        "nome": f"Negócios de {simbolo}, um por linha, {dia}",
+        "origem": f"{ARQUIVO_PRONTO}/daily/aggTrades",
+        "licenca": DA_BINANCE,
+        "limitacoes": "Um dia só. A fonte junta em uma linha os negócios da mesma ordem com pressa, no mesmo preço",
+    }
+
+
+COINBASE = "https://api.exchange.coinbase.com/products"
+
+
+def coinbase_minuto(inicio="2025-10-08", fim="2025-10-12", ler=urllib.request.urlopen):
+    """Bitcoin e USDT em dólar na Coinbase, minuto a minuto. Minuto sem negócio fica de fora."""
+
+    def pedaco(pedido):
+        produto, t0 = pedido
+        t1 = t0 + timedelta(minutes=299)
+        url = f"{COINBASE}/{produto}/candles?granularity=60&start={t0:%Y-%m-%dT%H:%M:%SZ}&end={t1:%Y-%m-%dT%H:%M:%SZ}"
+        for tentativa in range(5):
+            try:
+                with ler(urllib.request.Request(url, headers={"User-Agent": "muzilab"}), timeout=30) as r:
+                    return {datetime.fromtimestamp(x[0], UTC): x for x in json.load(r)}
+            except Exception:
+                time.sleep(1 + tentativa)
+        raise SystemExit("A fonte não respondeu. Nada foi gravado. Tente de novo em alguns minutos.")
+
+    a, b = (datetime.fromisoformat(d).replace(tzinfo=UTC) for d in (inicio, fim))
+    partes = [a + timedelta(minutes=300 * i) for i in range(((b - a).days + 1) * 1440 // 300 + 1)]
+    fim_do_dia = b + timedelta(days=1)
+    velas = {}
+    with ThreadPoolExecutor(3) as fila:
+        for produto in ("BTC-USD", "USDT-USD"):
+            velas[produto] = {}
+            for lote in fila.map(pedaco, [(produto, t) for t in partes if t < fim_do_dia]):
+                velas[produto].update(lote)
+    btc, usdt = velas["BTC-USD"], velas["USDT-USD"]
+    linhas = [[f"{t:%Y-%m-%d %H:%M}", btc[t][3], btc[t][4], btc[t][5], usdt[t][4]] for t in sorted(btc) if t in usdt and t < fim_do_dia]
+    if len(linhas) < 0.9 * (fim_do_dia - a).total_seconds() / 60:
+        raise SystemExit("Faltam minutos demais na fonte. Nada foi gravado.")
+    colunas = [
+        ("data", "data", "UTC", "Minuto, no horário mundial"),
+        ("abertura", "numero", "US$", "Primeiro preço do Bitcoin em dólar no minuto"),
+        ("fechamento", "numero", "US$", "Último preço do Bitcoin em dólar no minuto"),
+        ("volume", "numero", "BTC", "Quantidade negociada no minuto"),
+        ("usdt", "numero", "US$", "Último preço de 1 USDT em dólar no minuto"),
+    ]
+    return linhas, colunas, {
+        "nome": f"Bitcoin e USDT na Coinbase, um candle por minuto, {inicio} a {fim}",
+        "origem": COINBASE,
+        "licenca": "Da Coinbase, sem licença para distribuir. Só para uso próprio",
+        "limitacoes": "Cinco dias, com a queda de 10/10/2025 dentro. Minuto sem negócio em um dos dois pares fica de fora. O último preço do minuto pode ter alguns segundos de atraso",
+    }
+
+
+PARES = {
+    "petroleo": ["XOM", "CVX", "COP", "OXY", "SLB", "HAL"],
+    "bancos": ["JPM", "BAC", "WFC", "C", "GS", "MS"],
+    "consumo": ["KO", "PEP", "PG", "CL", "KMB", "GIS"],
+    "eletricas": ["DUK", "SO", "AEP", "XEL", "D", "ED"],
+    "varejo": ["WMT", "TGT", "COST", "HD", "LOW", "KR"],
+    "fundos": ["EWA", "EWC", "GLD", "GDX", "SPY", "IVV"],
+}
+
+
+def pares(inicio="2010-01-01", fim="2025-12-31", grupos=None, ler=urllib.request.urlopen):
+    """Trinta ações de cinco setores e seis fundos dos Estados Unidos. Só o fechamento, ajustado por dividendo."""
+    pedidos = [(g, s) for g, lista in (grupos or PARES).items() for s in lista]
+
+    def um(pedido):
+        grupo, s = pedido
+        lote = buscar_acao(s, inicio, fim, ler)
+        conferir_pregoes(lote, inicio, fim)
+        return [[x[0], s, grupo, x[5]] for x in lote]
+
+    with ThreadPoolExecutor(4) as fila:
+        linhas = [linha for lote in fila.map(um, pedidos) for linha in lote]
+    colunas = [
+        ("data", "data", "pregão", "Dia de negócio na bolsa americana"),
+        ("ativo", "texto", "nome", "Código do papel"),
+        ("grupo", "texto", "nome", "petroleo, bancos, consumo, eletricas, varejo ou fundos"),
+        ("fechamento", "numero", "US$", "Último preço do dia, ajustado por dividendo e desdobramento"),
+    ]
+    return linhas, colunas, {
+        "nome": f"Ações de cinco setores e seis fundos dos Estados Unidos, {inicio} a {fim}",
+        "origem": YAHOO,
+        "licenca": "Do Yahoo Finance, sem licença para distribuir. Só para uso próprio",
+        "limitacoes": "Empresas grandes, escolhidas hoje, que continuam existindo. O preço ajustado muda quando sai dividendo novo",
+    }
+
+
 ESPECIAIS = {
     "btc-1m-2025-10": (btc_minuto, True),
+    "btc-coinbase-1m-2025-10": (coinbase_minuto, True),
     "btc-perpetuo-1d-2023-2025": (perpetuo, True),
     "btc-profundidade-2025-10": (profundidade, True),
     "cesta-1d-2021-2025": (cesta, True),
+    "dash-topo-1s-2024-03-04": (dash_topo, True),
     "fatores-brasil-2001-2025": (fatores_brasil, False),
     "fatores-eua-1963-2025": (fatores_eua, False),
     "ipca-2021-2025": (ipca, False),
+    "ltc-negocios-2025-10-08": (ltc_negocios, True),
     "mercados-1d-2016-2025": (mercados, True),
     "moedas-semana-2018-2025": (moedas_semana, False),
+    "pares-1d-2010-2025": (pares, True),
     "setores-eua-1963-2025": (setores_eua, False),
     "volatilidade-implicita-1d-2016-2025": (volatilidade_implicita, False),
 }

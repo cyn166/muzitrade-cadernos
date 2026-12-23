@@ -47,11 +47,15 @@ Fica no git só dado com `pode_distribuir: "sim"`. Os outros, como os da Binance
 | `ipca-2021-2025` | A inflação de cada mês, com o dia em que o IBGE publicou. Usado na AP15 | Banco Central e IBGE. Veja a ficha que vem com o arquivo |
 | `cesta-1d-2021-2025` | Quatro moedas e quatro papéis da B3 na mesma tabela. Usado da AP19 à AP22 | Da Binance e do Yahoo Finance, para uso pessoal |
 | `mercados-1d-2016-2025` | Moedas, ações e fundos do Brasil e dos Estados Unidos, 26 ativos em dez anos, na mesma tabela. Usado da AP25 à AP33. Demora cerca de um minuto | A mesma |
+| `pares-1d-2010-2025` | Trinta ações de cinco setores e seis fundos dos Estados Unidos, com o fechamento ajustado. Usado no livro Pares e Arbitragem Estatística e na AP34. Demora cerca de um minuto | Yahoo Finance, sem licença para distribuir |
 | `volatilidade-implicita-1d-2016-2025` | Dois índices de volatilidade implícita, em % ao ano: o VIX, da bolsa americana, de 2016 a 2025, e o DVOL, do Bitcoin, de março de 2021 a 2025. Usado no livro Volatilidade e Regimes de Mercado | Yahoo Finance e Deribit |
 | `fatores-eua-1963-2025` | Bolsa, tamanho, valor, lucro, investimento, momentum e reversão dos Estados Unidos, por mês, de julho de 1963 a 2025. Usado na AP35 e no livro Fatores Quantitativos | Da biblioteca de Kenneth French, com direitos de Fama e French. Só para uso próprio: fica no computador de quem baixou |
 | `setores-eua-1963-2025` | O retorno de 49 setores das ações dos Estados Unidos, por mês, com as empresas que já saíram da bolsa. Usado na AP35 | A mesma |
 | `fatores-brasil-2001-2025` | Os mesmos fatores no Brasil, calculados pelo NEFIN, da USP. Usado no livro Fatores Quantitativos | Do NEFIN. Os termos de uso não foram confirmados: fica só no computador de quem baixou |
 | `moedas-semana-2018-2025` | Todas as moedas que já tiveram par com USDT na Binance, por semana, com as que saíram. Usado na AP36. Demora cerca de um minuto | Da Binance, sem uso comercial. Fica só no computador de quem baixou |
 | `btc-1m-2025-10` | Bitcoin em dólar, minuto a minuto, em outubro de 2025. Usado no livro Execução Algorítmica | A mesma |
+| `btc-coinbase-1m-2025-10` | Bitcoin e USDT em dólar na Coinbase, minuto a minuto, de 8 a 12 de outubro de 2025. Usado no livro Microestrutura: Modelos, Praças e Cascatas e na AP39 | Da Coinbase, sem licença para distribuir. Só para uso próprio |
+| `dash-topo-1s-2024-03-04` | O melhor preço de cada lado do contrato de Dash, segundo a segundo, em um dia, com o fluxo de ordens. Usado no mesmo livro e na AP38 | Da Binance, sem uso comercial. Fica só no computador de quem baixou |
+| `ltc-negocios-2025-10-08` | Cada negócio de Litecoin em um dia, com a hora e o lado de quem teve pressa. Usado no mesmo livro e na AP37 | A mesma |
 
 Para baixar, com o ambiente pronto: `.venv/bin/python dados/baixar.py btc-1d-2021-2025`, com o nome do dado no fim. O programa grava o arquivo e a ficha em `dados/baixados/`.

@@ -144,6 +144,13 @@ def test_mercados_marca_o_grupo_e_comeca_na_estreia_da_moeda(monkeypatch):
     assert len(colunas) == len(linhas[0])
 
 
+def test_pares_guarda_o_fechamento_ajustado(monkeypatch):
+    monkeypatch.setattr(baixar, "buscar_acao", lambda s, i, f, ler: [["2021-01-04", 10, 12, 8, 10, 5, 100]])
+    linhas, colunas, _ = baixar.pares("2021-01-04", "2021-01-05", {"bancos": ["AA", "BB"]})
+    assert linhas == [["2021-01-04", "AA", "bancos", 5], ["2021-01-04", "BB", "bancos", 5]]
+    assert len(colunas) == len(linhas[0])
+
+
 def test_volatilidade_implicita_junta_as_paginas_e_os_dois_indices(monkeypatch):
     monkeypatch.setattr(baixar, "buscar_acao", lambda s, i, f, ler: [["2021-04-01", 17, 19, 16, 18, 18, 0], ["2021-04-02", 18, 19, 17, 17, 17, 0]])
     ms = lambda d: int(datetime.fromisoformat(d).replace(tzinfo=UTC).timestamp() * 1000)
@@ -226,3 +233,46 @@ def test_minuto_le_o_relogio_em_microssegundos_e_recusa_buraco():
     assert linhas[1] == ["2025-02-01 00:01", 10, 12, 9, 11, 5, 3, 7] and len(linhas) == 28 * 1440 and len(colunas) == 8
     with pytest.raises(SystemExit):
         baixar.btc_minuto("2025-02", "X", lambda url, timeout: zipado("".join(linha(i) for i in range(28 * 1440 + 9) if i != 50)))
+
+
+def test_topo_do_dash_calcula_o_fluxo_e_repete_a_ultima_foto():
+    t0 = int(datetime(2024, 3, 4, tzinfo=UTC).timestamp() * 1000)
+    fotos = "best_bid_price,best_bid_qty,best_ask_price,best_ask_qty,transaction_time\n" + "".join(
+        f"{pb},{qb},{pa},{qa},{t0 + ms}\n" for ms, pb, qb, pa, qa in [(100, 30.0, 5, 30.1, 4), (900, 30.0, 8, 30.1, 4), (2500, 30.1, 2, 30.2, 6)]
+    )
+    negocios = f"quantity,transact_time,is_buyer_maker\n1.5,{t0 + 200},false\n2,{t0 + 300},true\n"
+    ler = lambda url, timeout=60: zipado(fotos if "bookTicker" in str(getattr(url, "full_url", url)) else negocios)
+    linhas, colunas, _ = baixar.dash_topo("2024-03-04", "X", ler)
+    assert linhas[0] == [0, 30, 8, 30.1, 4, 3, 1.5, 2]  # entraram 3 na compra
+    assert linhas[1] == [1, 30, 8, 30.1, 4, 0, 0, 0]  # sem foto nova: repete a última
+    assert linhas[2][5] == 6  # o preço subiu: 2 novos na compra e 4 que saíram da venda
+    assert len(linhas) == 86400 and len(colunas) == len(linhas[0])
+
+
+def test_negocios_do_ltc_leem_microssegundos_e_recusam_fora_de_ordem():
+    t0 = int(datetime(2025, 10, 8, tzinfo=UTC).timestamp() * 1_000_000)
+    linha = lambda i, us: f"{i},100.5,2,1,1,{t0 + us},{'True' if i % 2 else 'False'},True\n"
+    certo = "".join(linha(i, 1_500_000 * i) for i in range(1000))
+    linhas, colunas, _ = baixar.ltc_negocios("2025-10-08", "X", lambda url, timeout: zipado(certo))
+    assert linhas[:2] == [[0, 100.5, 2, "compra"], [1.5, 100.5, 2, "venda"]] and len(colunas) == 4
+    with pytest.raises(SystemExit):
+        baixar.ltc_negocios("2025-10-08", "X", lambda url, timeout: zipado(certo + linha(1000, 3)))
+
+
+def test_coinbase_junta_os_dois_pares_e_pula_minuto_sem_usdt():
+    t0 = int(datetime(2025, 10, 8, tzinfo=UTC).timestamp())
+
+    def fonte(buraco):
+        def ler(pedido, timeout):
+            de = datetime.fromisoformat(pedido.full_url.split("start=")[1].split("&")[0]).timestamp()
+            usdt = "USDT-USD" in pedido.full_url
+            velas = [[int(de) + 60 * i, 9, 12, 10, 11, 5] for i in range(300)]
+            return io.BytesIO(json.dumps([v for v in reversed(velas) if not (usdt and (v[0] - t0) // 60 in buraco)]).encode())
+
+        return ler
+
+    linhas, colunas, _ = baixar.coinbase_minuto("2025-10-08", "2025-10-08", fonte({1}))
+    assert linhas[:2] == [["2025-10-08 00:00", 10, 11, 5, 11], ["2025-10-08 00:02", 10, 11, 5, 11]]
+    assert len(linhas) == 1439 and len(colunas) == 5
+    with pytest.raises(SystemExit):
+        baixar.coinbase_minuto("2025-10-08", "2025-10-08", fonte(set(range(400))))
