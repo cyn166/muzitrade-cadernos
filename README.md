@@ -12,9 +12,11 @@ Precisa de uma conta Google. Clique, rode a primeira célula e siga o caderno.
 | Aprendizado de Máquina em Finanças: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-aprendizado-de-maquina.ipynb) |
 | Backtesting, Custos e Métricas: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-backtesting-custos-e-metricas.ipynb) |
 | Cálculo e Otimização: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-calculo-e-otimizacao.ipynb) |
+| Cálculo Estocástico e Preço de Opções: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-calculo-estocastico.ipynb) |
 | Dados Financeiros: da Fonte ao Dataset: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-dados-financeiros.ipynb) |
 | Derivativos e Mercado Cripto: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-derivativos-e-mercado-cripto.ipynb) |
 | Distribuições e Processos Aleatórios: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-distribuicoes-e-processos.ipynb) |
+| Engenharia de Software para Sistemas Quantitativos: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-engenharia-de-software.ipynb) |
 | Estatística: Estimar e Testar: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-estatistica-estimar-e-testar.ipynb) |
 | Execução algorítmica: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-execucao-algoritmica.ipynb) |
 | Fatores quantitativos: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-fatores-quantitativos.ipynb) |
@@ -84,12 +86,14 @@ Precisa de uma conta Google. Clique, rode a primeira célula e siga o caderno.
 | AP43. A rede vale o custo? | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP43-a-rede-vale-o-custo.ipynb) |
 | AP44. Covariância que não balança | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP44-covariancia-que-nao-balanca.ipynb) |
 | AP45. Alocação por regime no semanal | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP45-alocacao-por-regime-no-semanal.ipynb) |
+| AP46. Do caderno ao pacote | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP46-do-caderno-ao-pacote.ipynb) |
 | AP51. Previsto contra realizado | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP51-previsto-contra-realizado.ipynb) |
 | AP52. Refazer um artigo | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP52-refazer-um-artigo.ipynb) |
 | AP53. O dia que a normal dizia impossível | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP53-o-dia-impossivel.ipynb) |
 | AP55. Quanto tempo vive uma ordem? | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP55-quanto-tempo-vive-uma-ordem.ipynb) |
 | AP56. Um mercado, vários livros | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP56-um-mercado-varios-livros.ipynb) |
 | AP57. Quanto disto é só o mercado? | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP57-so-o-mercado.ipynb) |
+| AP58. O preço de uma opção, por três caminhos | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP58-o-preco-de-uma-opcao.ipynb) |
 
 O Google avisa que o caderno não foi feito por ele. É normal: clique em executar assim mesmo.
 
