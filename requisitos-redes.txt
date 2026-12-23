@@ -1,0 +1,4 @@
+# Só para o livro de redes neurais. A lista principal continua sem ele, porque o PyTorch é grande.
+# O segundo endereço traz a versão para processador comum, bem menor no Linux.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.16.0

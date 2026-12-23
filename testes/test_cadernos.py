@@ -21,11 +21,13 @@ def test_caderno(arquivo, tmp_path):
     assert not any(PROIBIDO.search(c.source) for c in caderno.cells), "caminho pessoal, chave ou senha"
     assert not any("np.random." in c.source for c in codigo), "use sorteio(semente)"
     precisa = {d for c in codigo for d in re.findall(r'abrir\("(baixados/[^"]+)"\)', c.source)}
-    if any("muzilab.aprender" in c.source for c in codigo):
-        precisa.add("baixados/mercados-1d-2016-2025")  # a função tabela abre este arquivo por dentro
+    if any(re.search(r"muzilab\.aprender|tabela_do_balanco|sequencias\(", c.source) for c in codigo):
+        precisa.add("baixados/mercados-1d-2016-2025")  # estas funções abrem o arquivo por dentro
     faltam = [d for d in precisa if not (PASTA / "dados" / d / "ficha.json").exists()]
     if faltam:
         pytest.skip(f"falta baixar {', '.join(faltam)} com dados/baixar.py")
+    if any("muzilab.redes" in c.source for c in codigo):
+        pytest.importorskip("torch", reason="falta instalar o requisitos-redes.txt")
     NotebookClient(caderno, timeout=120, resources={"metadata": {"path": str(tmp_path)}}).execute()
     # Célula calada parece defeito. Os exemplos tirados do livro ficam como estão lá.
     mudas = [c.id for c in codigo if not c.outputs and "-codigo-" not in c.id]

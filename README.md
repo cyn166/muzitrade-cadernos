@@ -26,6 +26,7 @@ Precisa de uma conta Google. Clique, rode a primeira célula e siga o caderno.
 | Microestrutura: Livro, Fluxo e Custos: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-microestrutura.ipynb) |
 | Operação e Monitoramento de Estratégias: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-operacao-e-monitoramento.ipynb) |
 | Pares e Arbitragem Estatística: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-pares-e-arbitragem.ipynb) |
+| Pesquisa Avançada: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-pesquisa-avancada.ipynb) |
 | Portfólios I: Diversificação e Alocação: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-portfolios-diversificacao-e-alocacao.ipynb) |
 | Portfólios: Otimização e Restrições: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-portfolios-otimizacao-e-restricoes.ipynb) |
 | Position Trading Quantitativo II: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-position-trading-quantitativo-2.ipynb) |
@@ -33,6 +34,7 @@ Precisa de uma conta Google. Clique, rode a primeira célula e siga o caderno.
 | Price Action Quantitativo: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-price-action-quantitativo.ipynb) |
 | Probabilidade e Simulação: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-probabilidade-e-simulacao.ipynb) |
 | Python Científico: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-python-cientifico.ipynb) |
+| Redes Neurais e Aprendizado por Reforço: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-redes-neurais.ipynb) |
 | Regressão e Reamostragem: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-regressao-e-reamostragem.ipynb) |
 | Séries Temporais: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-series-temporais.ipynb) |
 | Validação, Robustez e Vieses: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-validacao-robustez-e-vieses.ipynb) |
@@ -79,9 +81,11 @@ Precisa de uma conta Google. Clique, rode a primeira célula e siga o caderno.
 | AP40. Uma ordem grande em partes | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP40-uma-ordem-grande-em-partes.ipynb) |
 | AP41. Modelo ou regra simples? | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP41-modelo-ou-regra-simples.ipynb) |
 | AP42. Vazamento de propósito | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP42-vazamento-de-proposito.ipynb) |
+| AP43. A rede vale o custo? | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP43-a-rede-vale-o-custo.ipynb) |
 | AP44. Covariância que não balança | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP44-covariancia-que-nao-balanca.ipynb) |
 | AP45. Alocação por regime no semanal | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP45-alocacao-por-regime-no-semanal.ipynb) |
 | AP51. Previsto contra realizado | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP51-previsto-contra-realizado.ipynb) |
+| AP52. Refazer um artigo | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP52-refazer-um-artigo.ipynb) |
 | AP53. O dia que a normal dizia impossível | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP53-o-dia-impossivel.ipynb) |
 | AP55. Quanto tempo vive uma ordem? | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP55-quanto-tempo-vive-uma-ordem.ipynb) |
 | AP56. Um mercado, vários livros | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP56-um-mercado-varios-livros.ipynb) |
@@ -110,6 +114,14 @@ py -m venv .venv
 .venv\Scripts\python -m pip install -r requisitos.txt
 .venv\Scripts\jupyter lab
 ```
+
+O livro Redes Neurais e Aprendizado por Reforço, e só ele, pede mais uma biblioteca, o PyTorch, que é grande. Instale quando chegar nele, ou use o Google Colab, que já tem:
+
+```bash
+.venv/bin/python -m pip install -r requisitos-redes.txt
+```
+
+No Windows, troque `.venv/bin/python` por `.venv\Scripts\python`. Em Mac com processador Intel não há versão nova do PyTorch: use o Colab.
 
 Se um caderno disser `No module named 'muzilab'`, a instalação não foi feita dentro desta pasta. Volte ao terminal, entre nela e repita o segundo comando.
 
