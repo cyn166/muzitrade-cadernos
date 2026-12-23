@@ -16,7 +16,7 @@ PROIBIDO = re.compile(r"/home/|/Users/|[A-Z]:\\|api[_-]?key\s*=|secret\s*=|senha
 def test_caderno(arquivo, tmp_path):
     caderno = nbformat.read(arquivo, as_version=4)
     codigo = [c for c in caderno.cells if c.cell_type == "code"]
-    assert arquivo.stem == "_modelo" or re.fullmatch(r"(AP\d{2}|livro)-[a-z0-9-]+", arquivo.stem), "nome fora do padrão"
+    assert arquivo.stem == "_modelo" or re.fullmatch(r"(AP\d{2}|livro|projeto)-[a-z0-9-]+", arquivo.stem), "nome fora do padrão"
     assert not any(c.outputs or c.execution_count for c in codigo), "salve o caderno sem resultados"
     assert not any(PROIBIDO.search(c.source) for c in caderno.cells), "caminho pessoal, chave ou senha"
     assert not any("np.random." in c.source for c in codigo), "use sorteio(semente)"

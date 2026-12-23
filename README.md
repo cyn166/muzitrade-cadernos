@@ -37,10 +37,12 @@ Precisa de uma conta Google. Clique, rode a primeira célula e siga o caderno.
 | Position Trading Quantitativo I: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-position-trading-quantitativo.ipynb) |
 | Price Action Quantitativo: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-price-action-quantitativo.ipynb) |
 | Probabilidade e Simulação: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-probabilidade-e-simulacao.ipynb) |
+| Produção, Observabilidade e Segurança: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-producao.ipynb) |
 | Python Científico: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-python-cientifico.ipynb) |
 | Redes Neurais e Aprendizado por Reforço: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-redes-neurais.ipynb) |
 | Regressão e Reamostragem: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-regressao-e-reamostragem.ipynb) |
 | Séries Temporais: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-series-temporais.ipynb) |
+| Sistemas de Execução e Integração com Corretoras: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-sistemas-de-execucao.ipynb) |
 | Validação, Robustez e Vieses: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-validacao-robustez-e-vieses.ipynb) |
 | Volatilidade e Regimes de Mercado: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-volatilidade-e-regimes.ipynb) |
 | AP01. Perda e recuperação | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP01-perda-e-recuperacao.ipynb) |
@@ -91,6 +93,8 @@ Precisa de uma conta Google. Clique, rode a primeira célula e siga o caderno.
 | AP46. Do caderno ao pacote | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP46-do-caderno-ao-pacote.ipynb) |
 | AP47. O coletor que denuncia a própria falha | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP47-o-coletor-que-denuncia-a-propria-falha.ipynb) |
 | AP48. O motor e a conta à mão | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP48-o-motor-e-a-conta-a-mao.ipynb) |
+| AP49. Nenhuma ordem duplicada | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP49-nenhuma-ordem-duplicada.ipynb) |
+| AP50. O alerta que chega antes | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP50-o-alerta-que-chega-antes.ipynb) |
 | AP51. Previsto contra realizado | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP51-previsto-contra-realizado.ipynb) |
 | AP52. Refazer um artigo | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP52-refazer-um-artigo.ipynb) |
 | AP53. O dia que a normal dizia impossível | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP53-o-dia-impossivel.ipynb) |
@@ -99,6 +103,10 @@ Precisa de uma conta Google. Clique, rode a primeira célula e siga o caderno.
 | AP56. Um mercado, vários livros | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP56-um-mercado-varios-livros.ipynb) |
 | AP57. Quanto disto é só o mercado? | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP57-so-o-mercado.ipynb) |
 | AP58. O preço de uma opção, por três caminhos | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP58-o-preco-de-uma-opcao.ipynb) |
+| Projeto: Da frase ao teste | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/projeto-da-frase-ao-teste.ipynb) |
+| Projeto: O laboratório do acaso | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/projeto-laboratorio-do-acaso.ipynb) |
+| Projeto: Uma estratégia de position trading | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/projeto-position-trading.ipynb) |
+| Projeto: Uma pergunta, um dataset | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/projeto-uma-pergunta-um-dataset.ipynb) |
 
 O Google avisa que o caderno não foi feito por ele. É normal: clique em executar assim mesmo.
 
@@ -141,11 +149,12 @@ Se um caderno disser `No module named 'muzilab'`, a instalação não foi feita 
 | `cadernos/` | Um caderno por aplicação e um para cada livro que tem código. Comece pelo que a aula indicar |
 | `dados/` | Um dado por pasta, com a ficha que diz a origem e os limites |
 | `muzilab/` | Código de apoio: abrir dado, sortear e conferir a sua resposta |
+| `modelos/` | Os documentos em branco dos projetos: protocolo, dicionário, registro, relatório e auditoria |
 | `testes/` | A conferência automática |
 
 ## Baixar os preços
 
-Alguns cadernos usam preços reais, que não podemos distribuir. Você baixa direto da fonte, uma vez só:
+Alguns cadernos usam preços reais, que não podemos distribuir. Você baixa direto da fonte, uma vez só. O primeiro é o do Bitcoin, usado em quase todos. Os outros são de poucos cadernos, e cada caderno diz de qual precisa:
 
 ```bash
 .venv/bin/python dados/baixar.py btc-1d-2021-2025
@@ -168,7 +177,13 @@ Alguns cadernos usam preços reais, que não podemos distribuir. Você baixa dir
 .venv/bin/python dados/baixar.py btc-1m-2025-10
 ```
 
-O primeiro é o do Bitcoin, usado em quase todos. Os outros são de poucos cadernos, e cada caderno diz de qual precisa.
+Nos projetos, você escolhe o ativo. O nome segue sempre a mesma forma, `meu-ATIVO-PRAZO-ANO-ANO`:
+
+```bash
+.venv/bin/python dados/baixar.py meu-ethusdt-1h-2021-2025
+.venv/bin/python dados/baixar.py meu-vale3.sa-1d-2018-2025
+```
+
 
 No Windows, troque `.venv/bin/python` por `.venv\Scripts\python`. A licença desses dados é só para uso pessoal, sem uso comercial. Ela está na ficha criada junto com o arquivo.
 

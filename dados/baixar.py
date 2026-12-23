@@ -7,6 +7,7 @@ import csv
 import hashlib
 import io
 import json
+import re
 import sys
 import time
 import urllib.parse
@@ -732,17 +733,36 @@ def baixar_especial(nome: str) -> None:
     print(f"{len(linhas)} linhas gravadas em {pasta}")
 
 
+def do_aluno(nome: str) -> tuple | None:
+    """Um dado escolhido por você: `meu-ethusdt-1h-2021-2025` ou `meu-mglu3.sa-1d-2018-2025`. Quem não termina em USDT vem do Yahoo."""
+    achou = re.fullmatch(r"meu-([a-z0-9.^=]{2,20})-(1d|1h)-(\d{4})-(\d{4})", nome)
+    if not achou:
+        return None
+    simbolo, prazo, a, b = achou[1].upper(), achou[2], achou[3], achou[4]
+    if a > b or date(int(b), 12, 31) >= date.today():
+        raise SystemExit("Use anos já terminados, do mais antigo para o mais novo.")
+    if prazo == "1h" and not simbolo.endswith("USDT"):
+        raise SystemExit("Candles de uma hora, só para par da Binance que termina em USDT.")
+    return simbolo, f"{a}-01-01", f"{b}-12-31", *(["1h"] if prazo == "1h" else [])
+
+
 def main() -> None:
-    if len(sys.argv) != 2 or sys.argv[1] not in {**CATALOGO, **ESPECIAIS}:
-        raise SystemExit("Diga qual dado baixar: " + ", ".join([*CATALOGO, *ESPECIAIS]))
-    nome = sys.argv[1]
+    nome = sys.argv[1] if len(sys.argv) == 2 else ""
     if nome in ESPECIAIS:
         return baixar_especial(nome)
-    simbolo, inicio, fim, *hora = CATALOGO[nome]
-    acao = simbolo.endswith(".SA")
+    pedido = CATALOGO.get(nome) or do_aluno(nome)
+    if not pedido:
+        raise SystemExit("Diga qual dado baixar: " + ", ".join([*CATALOGO, *ESPECIAIS]) + ". Para outro ativo, use meu-ATIVO-PRAZO-ANO-ANO, como meu-ethusdt-1h-2021-2025")
+    simbolo, inicio, fim, *hora = pedido
+    acao = not simbolo.endswith("USDT")
+    meu = nome not in CATALOGO
     colunas = COLUNAS_ACAO if acao else COLUNAS_HORA if hora else COLUNAS
     linhas = (buscar_acao if acao else buscar_horas if hora else buscar)(simbolo, inicio, fim)
-    (conferir_pregoes if acao else conferir_horas if hora else conferir_dias)(linhas, inicio, fim)
+    if not linhas:
+        raise SystemExit("A fonte não devolveu nada. Confira o código do ativo e os anos.")
+    # No dado do catálogo, qualquer buraco para tudo. No seu, o buraco fica, e contar o que falta é parte do trabalho.
+    if not meu:
+        (conferir_pregoes if acao else conferir_horas if hora else conferir_dias)(linhas, inicio, fim)
     pasta = PASTA / nome
     pasta.mkdir(parents=True, exist_ok=True)
     arquivo = pasta / "candles.csv"
@@ -766,6 +786,12 @@ def main() -> None:
         else "Uma exchange só, em USDT e não em dólar. O dia fecha às 21h de Brasília. O volume não é o do mercado inteiro",
         "vies_de_sobrevivencia": True,
     }
+    if meu:
+        ficha["limitacoes"] += ". Ninguém conferiu faltas e repetições: conte você"
+        if acao and not simbolo.endswith(".SA"):
+            ficha["limitacoes"] = "Não é a fonte oficial. O preço ajustado muda quando sai dividendo novo. Ninguém conferiu faltas e repetições: conte você"
+            for coluna in ficha["colunas"]:
+                coluna["unidade"] = {"R$": "moeda da bolsa", "Brasília": "dia do pregão"}.get(coluna["unidade"], coluna["unidade"])
     (pasta / "ficha.json").write_text(json.dumps(ficha, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{len(linhas)} {"pregões gravados" if acao else "horas gravadas" if hora else "dias gravados"} em {pasta}")
 

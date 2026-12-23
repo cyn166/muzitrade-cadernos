@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import sys
 import warnings
 from pathlib import Path
 
@@ -48,7 +49,7 @@ def abrir(nome: str, base: Path = PASTA) -> pd.DataFrame:
     """Lê `dados/<nome>/`, confere arquivo, linhas e colunas com a ficha e devolve a tabela."""
     pasta = base / nome
     if not (pasta / "ficha.json").exists():
-        como = f"Rode no terminal: python dados/baixar.py {Path(nome).name}" if nome.startswith("baixados/") else "Confira o nome da pasta"
+        como = f"{'Rode em uma célula: !python ' + str(PASTA) if 'google.colab' in sys.modules else 'Rode no terminal: python dados'}/baixar.py {Path(nome).name}" if nome.startswith("baixados/") else "Confira o nome da pasta"
         raise DadoInvalido(f"{nome} ainda não está neste computador. {como}")
     ficha = ler_ficha(pasta)
     arquivo = pasta / ficha["arquivo"]

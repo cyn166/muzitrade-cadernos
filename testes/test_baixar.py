@@ -276,3 +276,15 @@ def test_coinbase_junta_os_dois_pares_e_pula_minuto_sem_usdt():
     assert len(linhas) == 1439 and len(colunas) == 5
     with pytest.raises(SystemExit):
         baixar.coinbase_minuto("2025-10-08", "2025-10-08", fonte(set(range(400))))
+
+
+def test_dado_escolhido_pelo_aluno():
+    assert baixar.do_aluno("meu-ethusdt-1h-2021-2025") == ("ETHUSDT", "2021-01-01", "2025-12-31", "1h")
+    assert baixar.do_aluno("meu-mglu3.sa-1d-2018-2024") == ("MGLU3.SA", "2018-01-01", "2024-12-31")
+    assert baixar.do_aluno("btc-1d-2021-2025") is None and baixar.do_aluno("meu-../x-1d-2021-2025") is None
+
+
+@pytest.mark.parametrize("nome", ["meu-ethusdt-1d-2025-2021", "meu-ethusdt-1d-2021-2099", "meu-petr4.sa-1h-2021-2025"])
+def test_dado_do_aluno_com_pedido_impossivel(nome):
+    with pytest.raises(SystemExit):
+        baixar.do_aluno(nome)
