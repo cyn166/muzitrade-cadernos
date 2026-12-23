@@ -27,6 +27,23 @@ def ler_ficha(pasta: Path) -> dict:
     return ficha
 
 
+class Lembrete(UserWarning):
+    """Um limite do dado que o aluno precisa saber. Não é erro."""
+
+
+_mostrar_aviso = warnings.showwarning
+
+
+def _mostrar(mensagem, categoria, *resto, **opcoes):
+    if issubclass(categoria, Lembrete):
+        print(f"Lembrete, não é erro: {mensagem}.")  # na saída comum: a de erro fica vermelha no caderno
+    else:
+        _mostrar_aviso(mensagem, categoria, *resto, **opcoes)
+
+
+warnings.showwarning = _mostrar
+
+
 def abrir(nome: str, base: Path = PASTA) -> pd.DataFrame:
     """Lê `dados/<nome>/`, confere arquivo, linhas e colunas com a ficha e devolve a tabela."""
     pasta = base / nome
@@ -50,6 +67,6 @@ def abrir(nome: str, base: Path = PASTA) -> pd.DataFrame:
             raise DadoInvalido(f"{nome}: a coluna {coluna} tem algo que não é data")
 
     if ficha.get("vies_de_sobrevivencia"):
-        warnings.warn(f"{nome}: ativos escolhidos hoje. Quem quebrou no caminho não está aqui", stacklevel=2)
+        warnings.warn("estes ativos foram escolhidos hoje. Quem quebrou no caminho não está aqui", Lembrete, stacklevel=2)
     tabela.attrs["ficha"] = ficha
     return tabela

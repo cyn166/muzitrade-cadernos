@@ -159,3 +159,70 @@ def test_volatilidade_implicita_junta_as_paginas_e_os_dois_indices(monkeypatch):
     paginas[ms("2021-04-01")] = ([], ms("2021-04-01"))
     with pytest.raises(SystemExit):
         baixar.volatilidade_implicita("2021-04-01", "2021-04-02", ler)
+
+
+def fonte_french(pedido, timeout):
+    """Três arquivos pequenos, com a tabela mensal, o título e a tabela do ano logo abaixo, como na fonte."""
+    if "5_Factors" in pedido.full_url:
+        return zipado("Texto\n\n,Mkt-RF,SMB,HML,RMW,CMA,RF\n202506,   1,  2, 3, 4, 5, 0.3\n202507, 6, 7, 8, 9, 10, 0.4\n\n Annual Factors: January-December\n,Mkt-RF,SMB,HML,RMW,CMA,RF\n  2025, 90, 90, 90, 90, 90, 90\n")
+    if "49_Industry" in pedido.full_url:
+        mes = lambda a, b: f",Agric,Softw\n202506, {a}, {b}\n202507, {a}, {b}\n\n"
+        return zipado("  Average Value Weighted Returns -- Monthly\n" + mes(1.5, -99.99) + "  Number of Firms in Portfolios\n" + mes(10, 0) + "  Average Firm Size\n" + mes(200, -99.99) + "  Sum of BE / Sum of ME\n,Agric,Softw\n2024, 0.5, -99.99\n2025, 0.7, -99.99\n")
+    return zipado("Texto\n\n,Mom\n202506, 11\n202507, 12\n")
+
+
+def test_fatores_eua_junta_tres_arquivos_e_ignora_a_tabela_do_ano():
+    linhas, colunas, _ = baixar.fatores_eua("2025-06", "2025-07", fonte_french)
+    assert linhas == [["2025-06-01", 1, 2, 3, 4, 5, 11, 11, 0.3], ["2025-07-01", 6, 7, 8, 9, 10, 12, 12, 0.4]]
+    assert len(colunas) == len(linhas[0])
+    with pytest.raises(SystemExit):
+        baixar.fatores_eua("2025-06", "2025-08", fonte_french)
+
+
+def test_setores_so_troca_o_patrimonio_em_julho_e_pula_setor_vazio():
+    linhas, colunas, _ = baixar.setores_eua("2025-06", "2025-07", fonte_french)
+    assert linhas == [["2025-06-01", "Agric", 1.5, 10, 2000, 0.5], ["2025-07-01", "Agric", 1.5, 10, 2000, 0.7]]
+    assert len(colunas) == len(linhas[0])
+
+
+def test_fatores_brasil_viram_porcentagem():
+    ler = lambda pedido, timeout: io.BytesIO(b"year,month,Rm_minus_Rf,SMB,HML,WML,IML,Risk_Free\n2025,1,0.01,0.02,-0.03,0.04,0.05,0.011\n")
+    linhas, colunas, _ = baixar.fatores_brasil("2025-01", "2025-01", ler)
+    assert linhas == [["2025-01-01", 1, 2, -3, 4, 5, 1.1]] and len(colunas) == 7
+    with pytest.raises(SystemExit):
+        baixar.fatores_brasil("2025-01", "2025-02", ler)
+
+
+def test_moedas_separa_o_codigo_que_voltou_e_tira_o_que_nao_e_moeda():
+    semana = lambda d, a, f, v=5000: [int(datetime.fromisoformat(d).replace(tzinfo=UTC).timestamp() * 1000), str(a), "0", "0", str(f), "0", 0, str(v)]
+    dado = {
+        "LUNA": [semana("2022-05-02", 80, 64), semana("2022-05-09", 64, 0.01), semana("2022-05-30", 1, 5)],
+        "SUN": [semana("2021-06-07", 20, 26), semana("2021-06-14", 26, 0.03), semana("2021-06-21", 0.03, 0.04)],
+        "BNX": [semana("2023-02-13", 147, 175), semana("2023-02-20", 1.7, 1.3), semana("2023-02-27", 1.3, 1.4, 3)],
+        "UP": [semana("2025-01-06", 1, 2)],
+        "JUP": [semana("2025-01-06", 1, 2)],
+    }
+
+    def ler(url, timeout):
+        if "exchangeInfo" in url:
+            nomes = [*dado, "SUNUP", "SUNDOWN", "USDC"]
+            return io.BytesIO(json.dumps({"symbols": [{"baseAsset": b, "quoteAsset": "USDT", "status": "BREAK"} for b in nomes] + [{"baseAsset": "ETH", "quoteAsset": "BTC", "status": "TRADING"}]}).encode())
+        return io.BytesIO(json.dumps(dado[url.split("symbol=")[1].split("USDT")[0]]).encode())
+
+    linhas, colunas, _ = baixar.moedas_semana("2021-01-01", "2025-12-28", ler)
+    assert [(x[0], x[1], x[3]) for x in linhas] == [
+        ("2023-02-13", "BNX", 175), ("2023-02-20", "BNX-2", 1.3), ("2025-01-06", "JUP", 2),
+        ("2022-05-02", "LUNA", 64), ("2022-05-09", "LUNA", 0.01), ("2022-05-30", "LUNA-2", 5),
+        ("2021-06-07", "SUN", 26), ("2021-06-21", "SUN-2", 0.04),
+    ]  # fmt: skip
+    assert len(colunas) == len(linhas[0])
+
+
+def test_minuto_le_o_relogio_em_microssegundos_e_recusa_buraco():
+    t0 = int(datetime(2025, 2, 1, tzinfo=UTC).timestamp() * 1_000_000)
+    linha = lambda i: f"{t0 + i * 60_000_000},10,12,9,11,5,0,55,7,3,33,0\n"
+    ler = lambda url, timeout: zipado("".join(linha(i) for i in range(28 * 1440)))
+    linhas, colunas, _ = baixar.btc_minuto("2025-02", "X", ler)
+    assert linhas[1] == ["2025-02-01 00:01", 10, 12, 9, 11, 5, 3, 7] and len(linhas) == 28 * 1440 and len(colunas) == 8
+    with pytest.raises(SystemExit):
+        baixar.btc_minuto("2025-02", "X", lambda url, timeout: zipado("".join(linha(i) for i in range(28 * 1440 + 9) if i != 50)))

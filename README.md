@@ -15,12 +15,15 @@ Precisa de uma conta Google. Clique, rode a primeira célula e siga o caderno.
 | Derivativos e Mercado Cripto: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-derivativos-e-mercado-cripto.ipynb) |
 | Distribuições e Processos Aleatórios: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-distribuicoes-e-processos.ipynb) |
 | Estatística: Estimar e Testar: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-estatistica-estimar-e-testar.ipynb) |
+| Execução algorítmica: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-execucao-algoritmica.ipynb) |
+| Fatores quantitativos: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-fatores-quantitativos.ipynb) |
 | Fundamentos Econômicos: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-fundamentos-economicos.ipynb) |
 | Gestão de Risco Quantitativa: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-gestao-de-risco-quantitativa.ipynb) |
 | Matemática dos Retornos: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-matematica-dos-retornos.ipynb) |
 | Método de Pesquisa Quantitativa: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-metodo-de-pesquisa.ipynb) |
 | Microestrutura: Livro, Fluxo e Custos: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-microestrutura.ipynb) |
 | Portfólios I: Diversificação e Alocação: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-portfolios-diversificacao-e-alocacao.ipynb) |
+| Portfólios: Otimização e Restrições: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-portfolios-otimizacao-e-restricoes.ipynb) |
 | Position Trading Quantitativo I: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-position-trading-quantitativo.ipynb) |
 | Price Action Quantitativo: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-price-action-quantitativo.ipynb) |
 | Probabilidade e Simulação: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-probabilidade-e-simulacao.ipynb) |
@@ -62,6 +65,10 @@ Precisa de uma conta Google. Clique, rode a primeira célula e siga o caderno.
 | AP31. Mesma regra, mercados diferentes | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP31-mesma-regra-outros-mercados.ipynb) |
 | AP32. GARCH ou média móvel da volatilidade? | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP32-garch-ou-media-movel.ipynb) |
 | AP33. O regime percebido a tempo | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP33-regime-percebido-a-tempo.ipynb) |
+| AP35. Momentum entre setores de ações | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP35-momentum-entre-setores.ipynb) |
+| AP36. Fator em cripto com as moedas mortas | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP36-fator-com-as-moedas-mortas.ipynb) |
+| AP40. Uma ordem grande em partes | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP40-uma-ordem-grande-em-partes.ipynb) |
+| AP44. Covariância que não balança | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP44-covariancia-que-nao-balanca.ipynb) |
 | AP53. O dia que a normal dizia impossível | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP53-o-dia-impossivel.ipynb) |
 | AP57. Quanto disto é só o mercado? | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP57-so-o-mercado.ipynb) |
 
@@ -118,6 +125,11 @@ Alguns cadernos usam preços reais, que não podemos distribuir. Você baixa dir
 .venv/bin/python dados/baixar.py cesta-1d-2021-2025
 .venv/bin/python dados/baixar.py mercados-1d-2016-2025
 .venv/bin/python dados/baixar.py volatilidade-implicita-1d-2016-2025
+.venv/bin/python dados/baixar.py fatores-eua-1963-2025
+.venv/bin/python dados/baixar.py setores-eua-1963-2025
+.venv/bin/python dados/baixar.py fatores-brasil-2001-2025
+.venv/bin/python dados/baixar.py moedas-semana-2018-2025
+.venv/bin/python dados/baixar.py btc-1m-2025-10
 ```
 
 O primeiro é o do Bitcoin, usado em quase todos. Os outros são de poucos cadernos, e cada caderno diz de qual precisa.

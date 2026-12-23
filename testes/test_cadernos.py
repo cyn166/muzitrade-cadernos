@@ -32,7 +32,7 @@ def test_caderno(arquivo, tmp_path):
 
 @pytest.mark.parametrize("arquivo", CADERNOS, ids=lambda p: p.stem)
 def test_dinheiro_nao_vira_formula(arquivo):
-    """No Jupyter, o texto entre dois R$ do mesmo parágrafo ou tabela vira fórmula. Escreva "100 reais"."""
+    """No Jupyter, o texto entre dois R$ do mesmo parágrafo ou tabela vira fórmula. Escreva "100 reais". Fórmula de propósito não tem R$ perto."""
     for c in nbformat.read(arquivo, as_version=4).cells:
         for bloco in re.split(r"\n\s*\n", c.source if c.cell_type == "markdown" else ""):
-            assert bloco.count("$") < 2, bloco
+            assert "R$" not in bloco or bloco.count("$") < 2, bloco

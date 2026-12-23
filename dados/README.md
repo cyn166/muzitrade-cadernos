@@ -26,7 +26,7 @@ Fica no git só dado com `pode_distribuir: "sim"`. Os outros, como os da Binance
 | `precos-simulados` | 500 dias de um preço sorteado. Não é ativo real | Feito pela MuziTrade |
 | `candles-estragados` | Candles sorteados, com defeitos postos de propósito. Usado na AP09 | Feito pela MuziTrade |
 | `petrobras-balancos` | Receita, lucro, ativo e patrimônio da Petrobras por trimestre, com o dia em que cada número foi entregue. Usado na AP15 | Dados abertos da CVM (ODbL) |
-| `livro-simulado` | 240 fotos sorteadas de um livro de ofertas, uma por minuto. Usado na AP17 | Feito pela MuziTrade |
+| `livro-simulado` | 240 fotos sorteadas de um livro de ofertas, uma por minuto. Usado na AP17 e na AP40 | Feito pela MuziTrade |
 | `ordens-simuladas` | Uma hora de ordens sorteadas, com a hora em que entraram e saíram. Usado na AP18 | Feito pela MuziTrade |
 | `negocios-simulados` | Os negócios da mesma hora, com o lado de quem teve pressa. Usado na AP18 | Feito pela MuziTrade |
 | `empresas-simuladas` | Preços sorteados de empresas inventadas, com defeitos postos de propósito. Usado na AP23 | Feito pela MuziTrade |
@@ -48,5 +48,10 @@ Fica no git só dado com `pode_distribuir: "sim"`. Os outros, como os da Binance
 | `cesta-1d-2021-2025` | Quatro moedas e quatro papéis da B3 na mesma tabela. Usado da AP19 à AP22 | Da Binance e do Yahoo Finance, para uso pessoal |
 | `mercados-1d-2016-2025` | Moedas, ações e fundos do Brasil e dos Estados Unidos, 26 ativos em dez anos, na mesma tabela. Usado da AP25 à AP33. Demora cerca de um minuto | A mesma |
 | `volatilidade-implicita-1d-2016-2025` | Dois índices de volatilidade implícita, em % ao ano: o VIX, da bolsa americana, de 2016 a 2025, e o DVOL, do Bitcoin, de março de 2021 a 2025. Usado no livro Volatilidade e Regimes de Mercado | Yahoo Finance e Deribit |
+| `fatores-eua-1963-2025` | Bolsa, tamanho, valor, lucro, investimento, momentum e reversão dos Estados Unidos, por mês, de julho de 1963 a 2025. Usado na AP35 e no livro Fatores Quantitativos | Da biblioteca de Kenneth French, com direitos de Fama e French. Só para uso próprio: fica no computador de quem baixou |
+| `setores-eua-1963-2025` | O retorno de 49 setores das ações dos Estados Unidos, por mês, com as empresas que já saíram da bolsa. Usado na AP35 | A mesma |
+| `fatores-brasil-2001-2025` | Os mesmos fatores no Brasil, calculados pelo NEFIN, da USP. Usado no livro Fatores Quantitativos | Do NEFIN. Os termos de uso não foram confirmados: fica só no computador de quem baixou |
+| `moedas-semana-2018-2025` | Todas as moedas que já tiveram par com USDT na Binance, por semana, com as que saíram. Usado na AP36. Demora cerca de um minuto | Da Binance, sem uso comercial. Fica só no computador de quem baixou |
+| `btc-1m-2025-10` | Bitcoin em dólar, minuto a minuto, em outubro de 2025. Usado no livro Execução Algorítmica | A mesma |
 
 Para baixar, com o ambiente pronto: `.venv/bin/python dados/baixar.py btc-1d-2021-2025`, com o nome do dado no fim. O programa grava o arquivo e a ficha em `dados/baixados/`.

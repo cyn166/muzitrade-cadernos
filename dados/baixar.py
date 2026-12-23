@@ -9,6 +9,7 @@ import io
 import json
 import sys
 import time
+import urllib.parse
 import urllib.request
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
@@ -341,12 +342,211 @@ def volatilidade_implicita(inicio="2016-01-01", fim="2025-12-31", ler=urllib.req
     }
 
 
+FRENCH = "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp"
+NEFIN = "https://nefin.com.br/nefindata/risk-factors/nefin_factors_monthly.csv"
+ARQUIVO_PRONTO = "https://data.binance.vision/data/spot"
+FORA = {"USDC", "TUSD", "BUSD", "USDSOLD", "USDSB", "SUSD", "USDP", "PAX", "FDUSD", "UST", "DAI", "XUSD", "USD1", "BFUSD", "USDE", "RLUSD", "USDS", "USDEB", "RWUSD", "AEUR", "EURI", "EUR", "GBP", "AUD", "BKRW", "PAXG", "XAUT", "BETH"}
+
+# Semanas em que a moeda trocou de unidade: mil viraram uma, ou uma virou mil. O preço da semana mistura as duas contas
+TROCA = {("QUICK", "2023-07-17"), ("SUN", "2021-06-14"), ("COCOS", "2021-01-18"), ("DREP", "2021-03-29")}
+
+
+def tabelas_french(nome: str, ler=urllib.request.urlopen) -> dict[str, tuple[list[str], dict[str, list[float]]]]:
+    """Cada tabela do arquivo, com o título: os nomes das colunas e uma linha por mês (AAAAMM) ou por ano (AAAA)."""
+    with ler(urllib.request.Request(f"{FRENCH}/{nome}_CSV.zip", headers={"User-Agent": "Mozilla/5.0"}), timeout=60) as r:
+        pacote = zipfile.ZipFile(io.BytesIO(r.read()))
+    tabelas, titulo, atual = {}, "", None
+    for linha in pacote.read(pacote.namelist()[0]).decode("latin-1").splitlines():
+        partes = [x.strip() for x in linha.split(",")]
+        if linha.startswith(",") and len(partes) > 1:
+            atual = tabelas.setdefault(titulo, (partes[1:], {}))
+        elif atual and partes[0].isdigit() and len(partes) == len(atual[0]) + 1:
+            atual[1][partes[0]] = [float(x) for x in partes[1:]]
+        elif linha.strip():
+            titulo, atual = linha.strip(), None
+    return tabelas
+
+
+def meses_entre(inicio: str, fim: str) -> list[str]:
+    return sorted({d[:7] for d in todos_os_dias(f"{inicio}-01", f"{fim}-28")})
+
+
+DE_FRENCH = "Biblioteca de dados de Kenneth French, aberta para consulta, com direitos de Fama e French. Só para uso próprio"
+
+
+def fatores_eua(inicio="1963-07", fim="2025-12", ler=urllib.request.urlopen):
+    """Os fatores publicados para as ações dos Estados Unidos, um mês por linha, em %."""
+    cinco = next(iter(tabelas_french("F-F_Research_Data_5_Factors_2x3", ler).values()))[1]
+    momento = next(iter(tabelas_french("F-F_Momentum_Factor", ler).values()))[1]
+    volta = next(iter(tabelas_french("F-F_ST_Reversal_Factor", ler).values()))[1]
+    linhas = []
+    for m in meses_entre(inicio, fim):
+        k = m.replace("-", "")
+        if any(k not in t for t in (cinco, momento, volta)):
+            raise SystemExit(f"Falta o mês {m} em um dos fatores. Nada foi gravado.")
+        linhas.append([f"{m}-01", *cinco[k][:5], momento[k][0], volta[k][0], cinco[k][5]])
+    colunas = [
+        ("mes", "data", "mês", "Primeiro dia do mês"),
+        ("mercado", "numero", "%", "Bolsa inteira menos a renda fixa de um mês (Mkt-RF)"),
+        ("tamanho", "numero", "%", "Empresas pequenas menos grandes (SMB)"),
+        ("valor", "numero", "%", "Empresas baratas menos caras, pelo patrimônio sobre o preço (HML)"),
+        ("lucro", "numero", "%", "Empresas de lucro alto menos as de lucro baixo (RMW)"),
+        ("investimento", "numero", "%", "Empresas que investem pouco menos as que investem muito (CMA)"),
+        ("momentum", "numero", "%", "Quem subiu mais menos quem subiu menos, do mês 12 ao mês 2 antes (Mom)"),
+        ("reversao", "numero", "%", "Quem caiu mais no último mês menos quem subiu mais (ST_Rev)"),
+        ("renda_fixa", "numero", "%", "Título de um mês do governo dos Estados Unidos (RF)"),
+    ]
+    return linhas, colunas, {
+        "nome": f"Fatores das ações dos Estados Unidos, por mês, {inicio} a {fim}",
+        "origem": f"{FRENCH}: F-F_Research_Data_5_Factors_2x3, F-F_Momentum_Factor e F-F_ST_Reversal_Factor",
+        "licenca": DE_FRENCH,
+        "limitacoes": "Carteiras de papel, compradas e vendidas, sem custo e sem o aluguel das ações vendidas. O arquivo é refeito todo mês, e números antigos podem mudar um pouco",
+    }
+
+
+def setores_eua(inicio="1963-07", fim="2025-12", ler=urllib.request.urlopen):
+    """As ações dos Estados Unidos em 49 setores, um mês e um setor por linha. Quem saiu da bolsa está na conta."""
+    t = tabelas_french("49_Industry_Portfolios", ler)
+    achar = lambda parte: next(v for k, v in t.items() if parte in k)
+    (nomes, retorno), (_, empresas), (_, tamanho), (_, preco) = achar("Average Value Weighted Returns -- Monthly"), achar("Number of Firms"), achar("Average Firm Size"), achar("Sum of BE / Sum of ME")
+    linhas = []
+    for m in meses_entre(inicio, fim):
+        k, ano = m.replace("-", ""), int(m[:4]) - (m[5:] < "07")
+        if any(k not in x for x in (retorno, empresas, tamanho)) or str(ano) not in preco:
+            raise SystemExit(f"Falta o mês {m}. Nada foi gravado.")
+        for i, nome in enumerate(nomes):
+            if retorno[k][i] > -99 and empresas[k][i] > 0:
+                barato = preco[str(ano)][i]
+                linhas.append([f"{m}-01", nome, retorno[k][i], int(empresas[k][i]), round(empresas[k][i] * tamanho[k][i], 2), barato if barato > -99 else ""])
+    colunas = [
+        ("mes", "data", "mês", "Primeiro dia do mês"),
+        ("setor", "texto", "nome", "Nome curto do setor, em inglês, como na fonte"),
+        ("retorno", "numero", "%", "Retorno do mês, com dividendos, com peso pelo valor de mercado"),
+        ("empresas", "inteiro", "empresas", "Quantas empresas o setor tinha no mês"),
+        ("tamanho", "numero", "milhões de US$", "Valor de mercado do setor, como a fonte dá para o mês"),
+        ("patrimonio_preco", "numero", "razão", "Patrimônio dividido pelo valor de mercado, do fim do ano anterior. Só muda em julho, quando já era conhecido"),
+    ]
+    return linhas, colunas, {
+        "nome": f"Os 49 setores das ações dos Estados Unidos, por mês, {inicio} a {fim}",
+        "origem": f"{FRENCH}: 49_Industry_Portfolios",
+        "licenca": DE_FRENCH,
+        "limitacoes": "São setores, e não ações. Não dá para comprar um setor destes direto. O arquivo é refeito todo mês, e números antigos podem mudar um pouco",
+    }
+
+
+def fatores_brasil(inicio="2001-01", fim="2025-12", ler=urllib.request.urlopen):
+    """Os fatores das ações brasileiras, calculados pelo NEFIN, da USP, um mês por linha, em %."""
+    with ler(urllib.request.Request(NEFIN, headers={"User-Agent": "Mozilla/5.0"}), timeout=60) as r:
+        dado = {f"{x['year']}-{int(x['month']):02d}": x for x in csv.DictReader(io.TextIOWrapper(io.BytesIO(r.read()), encoding="utf-8-sig"))}
+    meses = meses_entre(inicio, fim)
+    if faltam := [m for m in meses if m not in dado]:
+        raise SystemExit(f"Faltam meses na fonte: {faltam[:5]}. Nada foi gravado.")
+    nomes = ("Rm_minus_Rf", "SMB", "HML", "WML", "IML", "Risk_Free")
+    colunas = [
+        ("mes", "data", "mês", "Primeiro dia do mês"),
+        ("mercado", "numero", "%", "Bolsa brasileira menos a renda fixa"),
+        ("tamanho", "numero", "%", "Empresas pequenas menos grandes (SMB)"),
+        ("valor", "numero", "%", "Empresas baratas menos caras (HML)"),
+        ("momentum", "numero", "%", "Quem subiu mais menos quem subiu menos (WML)"),
+        ("iliquidez", "numero", "%", "Difíceis de negociar menos fáceis de negociar (IML)"),
+        ("renda_fixa", "numero", "%", "Taxa sem risco do mês"),
+    ]
+    return [[f"{m}-01", *(round(100 * float(dado[m][n]), 6) for n in nomes)] for m in meses], colunas, {
+        "nome": f"Fatores das ações brasileiras, por mês, {inicio} a {fim}",
+        "origem": f"{NEFIN}, versão com peso pelo valor de mercado",
+        "licenca": "NEFIN, da Universidade de São Paulo, aberto para consulta. Os termos de distribuição não foram confirmados",
+        "limitacoes": "Carteiras de papel, compradas e vendidas, sem custo e sem o aluguel das ações vendidas. A bolsa brasileira tem poucas empresas, e a versão com pesos iguais dá números bem diferentes",
+    }
+
+
+def moedas_semana(inicio="2018-01-01", fim="2025-12-28", ler=urllib.request.urlopen):
+    """Todas as moedas que já tiveram par com USDT na Binance, uma semana por linha, com as que saíram."""
+    ms = lambda d, mais=0: int((datetime.fromisoformat(d).replace(tzinfo=UTC) + timedelta(mais)).timestamp() * 1000)
+    with ler(f"{ENDERECO.removesuffix('klines')}exchangeInfo", timeout=60) as r:
+        pares = {x["baseAsset"]: x["status"] for x in json.load(r)["symbols"] if x["quoteAsset"] == "USDT"}
+    alavancado = lambda b: any(b.endswith(f) and (b[: -len(f)] in pares or not b[: -len(f)]) for f in ("UP", "DOWN", "BULL", "BEAR"))
+    moedas = sorted(b for b in pares if b not in FORA and not alavancado(b))
+
+    def uma(moeda):
+        for tentativa in range(4):
+            try:
+                with ler(f"{ENDERECO}?symbol={urllib.parse.quote(moeda)}USDT&interval=1w&startTime={ms(inicio)}&endTime={ms(fim, 1) - 1}&limit=1000", timeout=30) as r:
+                    lote = json.load(r)
+                break
+            except Exception:
+                if tentativa == 3:
+                    raise SystemExit(f"A fonte não respondeu para {moeda}. Nada foi gravado. Tente de novo em alguns minutos.") from None
+                time.sleep(2 + 3 * tentativa)
+        linhas, nome, vez, antes = [], moeda, 1, None
+        for c in lote:
+            t, abre, fecha = c[0], float(c[1]), float(c[4])
+            semana = datetime.fromtimestamp(t / 1000, UTC).date().isoformat()
+            if (moeda, semana) in TROCA or float(c[7]) < 1000:
+                continue
+            # O mesmo código com outro preço de uma semana para a outra é outra moeda, ou a mesma com outra conta de unidades
+            if antes and (t - antes[0] > 7 * 86_400_000 or not 1 / 3 < abre / antes[1] < 3):
+                vez += 1
+                nome = f"{moeda}-{vez}"
+            linhas.append([semana, nome, abre, fecha, round(float(c[7]), 2)])
+            antes = (t, fecha)
+        return linhas
+
+    with ThreadPoolExecutor(24) as fila:
+        linhas = [x for lote in fila.map(uma, moedas) for x in lote]
+    colunas = [
+        ("semana", "data", "UTC", "Segunda-feira em que a semana começa"),
+        ("moeda", "texto", "nome", "Código da moeda. O final -2 ou -3 marca um código que voltou com outro preço"),
+        ("abertura", "numero", "USDT", "Primeiro preço da semana"),
+        ("fechamento", "numero", "USDT", "Último preço da semana. Na última linha de uma moeda, é o preço no dia em que ela saiu"),
+        ("volume", "numero", "USDT", "Valor negociado na semana"),
+    ]
+    return linhas, colunas, {
+        "nome": f"Todas as moedas com par em USDT na Binance, por semana, {inicio} a {fim}",
+        "origem": f"{ENDERECO} e exchangeInfo, com os pares que já saíram",
+        "licenca": DA_BINANCE,
+        "limitacoes": "Só as moedas que esta exchange aceitou: as que morreram sem chegar nela não estão. Ficaram de fora moedas presas ao dólar, a outras moedas e ao ouro, e os produtos alavancados. A semana em que uma moeda trocou de unidade foi retirada. Sair da exchange não é valer zero: a moeda pode seguir em outro lugar",
+    }
+
+
+def btc_minuto(mes="2025-10", simbolo="BTCUSDT", ler=urllib.request.urlopen):
+    """Um mês do Bitcoin, minuto a minuto, com a parte comprada por quem teve pressa."""
+    nomes = ("t", "a", "mx", "mn", "f", "v", "fim", "vq", "n", "compra", "compraq", "x")
+    with ler(f"{ARQUIVO_PRONTO}/monthly/klines/{simbolo}/1m/{simbolo}-1m-{mes}.zip", timeout=60) as r:
+        pacote = zipfile.ZipFile(io.BytesIO(r.read()))
+    linhas = []
+    for x in csv.DictReader(io.TextIOWrapper(pacote.open(pacote.namelist()[0]), encoding="utf-8"), nomes):
+        if x["t"].isdigit():
+            s = int(x["t"]) / (1e6 if len(x["t"]) > 14 else 1e3)
+            linhas.append([datetime.fromtimestamp(s, UTC).strftime("%Y-%m-%d %H:%M"), *(float(x[k]) for k in ("a", "mx", "mn", "f", "v", "compra")), int(x["n"])])
+    m0 = datetime.fromisoformat(f"{mes}-01")
+    if len(linhas) < 28 * 1440 or [x[0] for x in linhas] != [(m0 + timedelta(minutes=i)).strftime("%Y-%m-%d %H:%M") for i in range(len(linhas))]:
+        raise SystemExit("Falta, sobra ou repete algum minuto. Nada foi gravado.")
+    colunas = [
+        ("data", "data", "UTC", "Minuto, no horário mundial"),
+        *((n, "numero", "USDT", d.replace("dia", "minuto")) for n, _, _, d in COLUNAS[1:5]),
+        ("volume", "numero", "BTC", "Quantidade negociada no minuto"),
+        ("compras", "numero", "BTC", "Parte do volume em que quem comprou teve pressa"),
+        ("negocios", "inteiro", "negócios", "Quantos negócios saíram no minuto"),
+    ]
+    return linhas, colunas, {
+        "nome": f"{simbolo}, um candle por minuto, {mes}",
+        "origem": f"{ARQUIVO_PRONTO}/monthly/klines",
+        "licenca": DA_BINANCE,
+        "limitacoes": "Uma exchange só e um mês só, com a queda de 10/10/2025 dentro. O candle não mostra o livro: não diz quanto havia em cada preço, nem o lugar na fila",
+    }
+
+
 ESPECIAIS = {
+    "btc-1m-2025-10": (btc_minuto, True),
     "btc-perpetuo-1d-2023-2025": (perpetuo, True),
     "btc-profundidade-2025-10": (profundidade, True),
     "cesta-1d-2021-2025": (cesta, True),
+    "fatores-brasil-2001-2025": (fatores_brasil, False),
+    "fatores-eua-1963-2025": (fatores_eua, False),
     "ipca-2021-2025": (ipca, False),
     "mercados-1d-2016-2025": (mercados, True),
+    "moedas-semana-2018-2025": (moedas_semana, False),
+    "setores-eua-1963-2025": (setores_eua, False),
     "volatilidade-implicita-1d-2016-2025": (volatilidade_implicita, False),
 }
 
