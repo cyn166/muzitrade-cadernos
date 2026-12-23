@@ -13,6 +13,7 @@ Precisa de uma conta Google. Clique, rode a primeira célula e siga o caderno.
 | Backtesting, Custos e Métricas: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-backtesting-custos-e-metricas.ipynb) |
 | Cálculo e Otimização: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-calculo-e-otimizacao.ipynb) |
 | Cálculo Estocástico e Preço de Opções: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-calculo-estocastico.ipynb) |
+| Dados Financeiros II: Pipelines e Tempo Real: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-dados-financeiros-2.ipynb) |
 | Dados Financeiros: da Fonte ao Dataset: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-dados-financeiros.ipynb) |
 | Derivativos e Mercado Cripto: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-derivativos-e-mercado-cripto.ipynb) |
 | Distribuições e Processos Aleatórios: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-distribuicoes-e-processos.ipynb) |
@@ -26,6 +27,7 @@ Precisa de uma conta Google. Clique, rode a primeira célula e siga o caderno.
 | Método de Pesquisa Quantitativa: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-metodo-de-pesquisa.ipynb) |
 | Microestrutura: Modelos, Praças e Cascatas: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-microestrutura-modelos-e-cascatas.ipynb) |
 | Microestrutura: Livro, Fluxo e Custos: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-microestrutura.ipynb) |
+| Arquitetura de Trading e Motor de Backtest: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-motor-de-backtest.ipynb) |
 | Operação e Monitoramento de Estratégias: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-operacao-e-monitoramento.ipynb) |
 | Pares e Arbitragem Estatística: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-pares-e-arbitragem.ipynb) |
 | Pesquisa Avançada: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-pesquisa-avancada.ipynb) |
@@ -87,9 +89,12 @@ Precisa de uma conta Google. Clique, rode a primeira célula e siga o caderno.
 | AP44. Covariância que não balança | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP44-covariancia-que-nao-balanca.ipynb) |
 | AP45. Alocação por regime no semanal | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP45-alocacao-por-regime-no-semanal.ipynb) |
 | AP46. Do caderno ao pacote | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP46-do-caderno-ao-pacote.ipynb) |
+| AP47. O coletor que denuncia a própria falha | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP47-o-coletor-que-denuncia-a-propria-falha.ipynb) |
+| AP48. O motor e a conta à mão | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP48-o-motor-e-a-conta-a-mao.ipynb) |
 | AP51. Previsto contra realizado | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP51-previsto-contra-realizado.ipynb) |
 | AP52. Refazer um artigo | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP52-refazer-um-artigo.ipynb) |
 | AP53. O dia que a normal dizia impossível | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP53-o-dia-impossivel.ipynb) |
+| AP54. O livro que bate com o da exchange | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP54-o-livro-que-bate-com-o-da-exchange.ipynb) |
 | AP55. Quanto tempo vive uma ordem? | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP55-quanto-tempo-vive-uma-ordem.ipynb) |
 | AP56. Um mercado, vários livros | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP56-um-mercado-varios-livros.ipynb) |
 | AP57. Quanto disto é só o mercado? | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP57-so-o-mercado.ipynb) |
