@@ -10,6 +10,7 @@ import json
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
@@ -746,6 +747,21 @@ def do_aluno(nome: str) -> tuple | None:
     return simbolo, f"{a}-01-01", f"{b}-12-31", *(["1h"] if prazo == "1h" else [])
 
 
+def com_paciencia(fazer, esperas=(5, 20, 40)) -> None:
+    """Site que recusa ou não responde quase sempre volta logo. Espera, tenta de novo e, se não der, explica."""
+    for espera in (*esperas, None):
+        try:
+            return fazer()
+        except urllib.error.HTTPError as erro:
+            motivo, definitivo = f"recusou o pedido (código {erro.code})", erro.code in (401, 403, 404, 451)
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            motivo, definitivo = "não respondeu", False
+        if definitivo or espera is None:
+            raise SystemExit(f"O site de onde vem este dado {motivo}. Nada foi gravado. Confira o nome do dado e a sua internet, espere alguns minutos e rode de novo.")
+        print(f"O site {motivo}. Nova tentativa em {espera} segundos.", flush=True)
+        time.sleep(espera)
+
+
 def main() -> None:
     nome = sys.argv[1] if len(sys.argv) == 2 else ""
     if nome in ESPECIAIS:
@@ -797,4 +813,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    com_paciencia(main)

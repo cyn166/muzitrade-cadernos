@@ -288,3 +288,31 @@ def test_dado_escolhido_pelo_aluno():
 def test_dado_do_aluno_com_pedido_impossivel(nome):
     with pytest.raises(SystemExit):
         baixar.do_aluno(nome)
+
+
+def _recusa(codigo):
+    return baixar.urllib.error.HTTPError("https://exemplo", codigo, "recusado", None, None)
+
+
+def test_site_que_recusa_e_volta_nao_derruba_o_aluno(capsys):
+    respostas = [_recusa(400), TimeoutError(), None]
+
+    def fazer():
+        if erro := respostas.pop(0):
+            raise erro
+
+    baixar.com_paciencia(fazer, esperas=(0, 0))
+    assert not respostas and "recusou o pedido (código 400)" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(("codigo", "vezes"), [(404, 1), (400, 3)])
+def test_site_que_nao_volta_explica_em_portugues(codigo, vezes):
+    feitas = []
+
+    def fazer():
+        feitas.append(1)
+        raise _recusa(codigo)
+
+    with pytest.raises(SystemExit, match="espere alguns minutos e rode de novo"):
+        baixar.com_paciencia(fazer, esperas=(0, 0))
+    assert len(feitas) == vezes

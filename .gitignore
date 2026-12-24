@@ -5,3 +5,7 @@ __pycache__/
 .ipynb_checkpoints/
 # Dado que cada um baixa por conta própria: a licença não deixa distribuir.
 dados/baixados/
+# O que o projeto Dados e motor de backtest cria ao rodar.
+cadernos/meu-motor/
+cadernos/meu-motor.zip
+cadernos/outra-pessoa/

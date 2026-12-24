@@ -1,7 +1,10 @@
 """Ferramentas dos projetos: elas conferem o seu método, e não a sua resposta, que só você tem."""
 
+import ast
 import hashlib
+import inspect
 import json
+import linecache
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -100,3 +103,19 @@ def usar_teste_final(nome: str, resultado: dict, pasta: str | Path = ".") -> int
     vezes = len(usos)
     print(f"teste final usado {vezes} {'vez' if vezes == 1 else 'vezes'}" + ("" if vezes == 1 else ". Escreva no relatório por que foi mais de uma"))
     return vezes
+
+
+def codigo(coisa) -> str:
+    """O texto de uma função ou classe escrita no caderno. O Python sozinho não acha o das classes dentro do Jupyter."""
+    funcao = coisa if inspect.isfunction(coisa) else next(x for x in vars(coisa).values() if inspect.isfunction(x))
+    linhas = linecache.getlines(funcao.__code__.co_filename)
+    achado = [n for n in ast.parse("".join(linhas)).body if getattr(n, "name", None) == coisa.__name__][-1]
+    return "".join(linhas[achado.lineno - 1 : achado.end_lineno])
+
+
+def guardar(arquivo: str | Path, comeco: str, *partes) -> None:
+    """Copia funções e classes do caderno para um arquivo de código. `comeco` são as linhas de import."""
+    destino = Path(arquivo)
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_text("\n\n\n".join(t for t in (comeco.strip(), *(codigo(p).strip() for p in partes)) if t) + "\n", encoding="utf-8")
+    print("gravado:", destino)
