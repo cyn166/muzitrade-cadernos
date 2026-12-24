@@ -7,7 +7,7 @@ import pandas as pd
 import pytest
 
 from muzilab import sorteio
-from muzilab.projetos import congelar, contar_problemas, pronto, sem_futuro, sem_vantagem, usar_teste_final
+from muzilab.projetos import anotar, congelar, contar_problemas, ler_diario, pronto, sem_futuro, sem_vantagem, usar_teste_final
 
 rg = sorteio(3)
 PRECOS = pd.DataFrame({"data": pd.date_range("2024-01-01", periods=200), "fechamento": 100 * np.exp(np.cumsum(rg.normal(0, 0.02, 200)))})
@@ -71,3 +71,30 @@ def test_teste_final_conta_as_vezes(tmp_path):
     assert usar_teste_final("p", {"retorno": 1.0}, tmp_path) == 1
     assert usar_teste_final("p", {"retorno": 1.1}, tmp_path) == 2
     assert len(json.loads((tmp_path / "p.teste-final.json").read_text())) == 2
+
+
+def test_diario_guarda_a_hora_e_nao_aceita_linha_por_preencher(tmp_path, capsys):
+    arquivo = tmp_path / "pasta" / "diario.jsonl"
+    assert anotar(arquivo, {"semana": "2026-01-05", "por que": ...}) == {}
+    assert "falta preencher: por que" in capsys.readouterr().out and not arquivo.exists()
+    assert ler_diario(arquivo).empty and "vazio" in capsys.readouterr().out
+    primeira = anotar(arquivo, {"semana": "2026-01-05", "fiz": {"BTC": 0.5}})
+    ensaio = anotar(arquivo, {"semana": "2025-07-07", "fiz": {}}, quando="2025-07-06 18:00:00 UTC")
+    assert (primeira["ensaio"], ensaio["ensaio"], ensaio["escrito_em"]) == (False, True, "2025-07-06 18:00:00 UTC")
+    tabela = ler_diario(arquivo)
+    assert "ok: 2 linhas" in capsys.readouterr().out and tabela["n"].tolist() == [1, 2] and tabela["fiz"][0] == {"BTC": 0.5}
+
+
+@pytest.mark.parametrize("estraga, onde", [
+    (lambda x: [x[0].replace("medo", "plano"), *x[1:]], 1),
+    (lambda x: [x[0], x[2]], 2),
+    (lambda x: [x[1], x[0], x[2]], 1),
+    (lambda x: [x[0], x[1], x[2].replace("18:00", "10:00")], 3),
+])
+def test_diario_mexido_depois_aparece(tmp_path, capsys, estraga, onde):
+    arquivo = tmp_path / "diario.jsonl"
+    for i in range(3):
+        anotar(arquivo, {"semana": i, "por que": "medo"}, quando=f"2025-07-0{i + 1} 18:00:00 UTC")
+    arquivo.write_text("\n".join(estraga(arquivo.read_text(encoding="utf-8").splitlines())) + "\n", encoding="utf-8")
+    ler_diario(arquivo)
+    assert f"confira: a linha {onde} " in capsys.readouterr().out

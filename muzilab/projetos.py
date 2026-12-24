@@ -105,6 +105,39 @@ def usar_teste_final(nome: str, resultado: dict, pasta: str | Path = ".") -> int
     return vezes
 
 
+def anotar(arquivo: str | Path, linha: dict, quando: str | None = None) -> dict:
+    """Escreve uma linha no fim do diário, com a hora. Cada linha leva a marca da anterior, e por isso mudar uma delas aparece.
+
+    `quando` serve só para o ensaio com dias do passado: a linha guarda a hora inventada e diz que é ensaio."""
+    if not pronto(**{str(k): v for k, v in linha.items()}):
+        return {}
+    destino = Path(arquivo)
+    linhas = [json.loads(x) for x in destino.read_text(encoding="utf-8").splitlines()] if destino.exists() else []
+    nova = {"n": len(linhas) + 1, "escrito_em": quando or _agora(), "ensaio": bool(quando), **json.loads(json.dumps(linha, default=str))}
+    nova["marca"] = _marca({**nova, "anterior": linhas[-1]["marca"] if linhas else ""})
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    with destino.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(nova, ensure_ascii=False) + "\n")
+    return nova
+
+
+def ler_diario(arquivo: str | Path) -> pd.DataFrame:
+    """Lê o diário e confere a corrente de marcas. Linha mudada, apagada ou enfiada no meio aparece aqui."""
+    destino, anterior, ruim = Path(arquivo), "", None
+    linhas = [json.loads(x) for x in destino.read_text(encoding="utf-8").splitlines()] if destino.exists() else []
+    for i, x in enumerate(linhas, 1):
+        if ruim is None and (x["n"] != i or x["marca"] != _marca({**{k: v for k, v in x.items() if k != "marca"}, "anterior": anterior})):
+            ruim = i
+        anterior = x["marca"]
+    if not linhas:
+        print("o diário ainda está vazio")
+    elif ruim is None:
+        print(f"ok: {len(linhas)} {'linha' if len(linhas) == 1 else 'linhas'}, e nenhuma mudou depois de escrita")
+    else:
+        print(f"confira: a linha {ruim} não é a que foi escrita. Ela mudou, ou alguma linha antes dela saiu")
+    return pd.DataFrame(linhas).drop(columns="marca", errors="ignore")
+
+
 def codigo(coisa) -> str:
     """O texto de uma função ou classe escrita no caderno. O Python sozinho não acha o das classes dentro do Jupyter."""
     funcao = coisa if inspect.isfunction(coisa) else next(x for x in vars(coisa).values() if inspect.isfunction(x))

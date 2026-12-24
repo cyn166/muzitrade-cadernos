@@ -316,3 +316,10 @@ def test_site_que_nao_volta_explica_em_portugues(codigo, vezes):
     with pytest.raises(SystemExit, match="espere alguns minutos e rode de novo"):
         baixar.com_paciencia(fazer, esperas=(0, 0))
     assert len(feitas) == vezes
+
+
+def test_mercados_recentes_vao_ate_ontem(monkeypatch):
+    pedido = []
+    monkeypatch.setattr(baixar, "mercados", lambda inicio, fim, ler=None: pedido.append((inicio, fim)))
+    baixar.mercados_recentes(hoje=datetime(2026, 3, 9, tzinfo=UTC).date())
+    assert pedido == [("2023-03-09", "2026-03-08")]

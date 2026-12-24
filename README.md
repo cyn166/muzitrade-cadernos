@@ -106,9 +106,14 @@ Precisa de uma conta Google. Clique, rode a primeira célula e siga o caderno.
 | Projeto: Da frase ao teste | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/projeto-da-frase-ao-teste.ipynb) |
 | Projeto: Dados e motor de backtest | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/projeto-dados-e-motor.ipynb) |
 | Projeto: Dossiê de um dia extremo | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/projeto-dossie-evento-extremo.ipynb) |
+| Projeto: Estudo original de curto alcance | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/projeto-estudo-original.ipynb) |
+| Projeto: Execução e monitoramento | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/projeto-execucao-e-monitoramento.ipynb) |
 | Projeto: O laboratório do acaso | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/projeto-laboratorio-do-acaso.ipynb) |
+| Projeto: Microestrutura e liquidez | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/projeto-microestrutura-e-liquidez.ipynb) |
+| Projeto: Plano de operação completo | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/projeto-plano-de-operacao.ipynb) |
 | Projeto: Portfólio de estratégias | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/projeto-portfolio-de-estrategias.ipynb) |
 | Projeto: Uma estratégia de position trading | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/projeto-position-trading.ipynb) |
+| Projeto final | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/projeto-projeto-final.ipynb) |
 | Projeto: O raio X de um ativo | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/projeto-raio-x-de-um-ativo.ipynb) |
 | Projeto: Uma pergunta, um dataset | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/projeto-uma-pergunta-um-dataset.ipynb) |
 | Projeto: Volatilidade e regimes | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/projeto-volatilidade-e-regimes.ipynb) |

@@ -284,6 +284,12 @@ def mercados(inicio="2016-01-01", fim="2025-12-31", grupos=None, ler=urllib.requ
     }
 
 
+def mercados_recentes(ler=urllib.request.urlopen, hoje=None):
+    """A mesma lista de `mercados`, nos últimos três anos, até ontem. É para quem acompanha um plano: baixe de novo a cada semana."""
+    ontem = (hoje or datetime.now(UTC).date()) - timedelta(days=1)
+    return mercados((ontem - timedelta(days=3 * 365)).isoformat(), ontem.isoformat(), ler=ler)
+
+
 def ipca(inicio="2021-01-01", fim="2025-12-31", ler=urllib.request.urlopen):
     """O IPCA de cada mês, com o dia em que o IBGE publicou."""
     br = lambda d: "/".join(reversed(d.split("-")))
@@ -703,6 +709,7 @@ ESPECIAIS = {
     "ipca-2021-2025": (ipca, False),
     "ltc-negocios-2025-10-08": (ltc_negocios, True),
     "mercados-1d-2016-2025": (mercados, True),
+    "mercados-recentes": (mercados_recentes, True),
     "moedas-semana-2018-2025": (moedas_semana, False),
     "pares-1d-2010-2025": (pares, True),
     "setores-eua-1963-2025": (setores_eua, False),
