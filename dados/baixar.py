@@ -770,7 +770,12 @@ def com_paciencia(fazer, esperas=(5, 20, 40)) -> None:
 
 
 def main() -> None:
-    nome = sys.argv[1] if len(sys.argv) == 2 else ""
+    """Um dado ou vários, um depois do outro: `python dados/baixar.py btc-1d-2021-2025 petr4-1d-2021-2025`."""
+    for nome in sys.argv[1:] or [""]:
+        com_paciencia(lambda nome=nome: baixar(nome))
+
+
+def baixar(nome: str) -> None:
     if nome in ESPECIAIS:
         return baixar_especial(nome)
     pedido = CATALOGO.get(nome) or do_aluno(nome)
@@ -820,4 +825,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    com_paciencia(main)
+    main()

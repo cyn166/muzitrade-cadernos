@@ -323,3 +323,17 @@ def test_mercados_recentes_vao_ate_ontem(monkeypatch):
     monkeypatch.setattr(baixar, "mercados", lambda inicio, fim, ler=None: pedido.append((inicio, fim)))
     baixar.mercados_recentes(hoje=datetime(2026, 3, 9, tzinfo=UTC).date())
     assert pedido == [("2023-03-09", "2026-03-08")]
+
+
+def test_varios_dados_em_um_comando_so(monkeypatch):
+    feitos = []
+    monkeypatch.setattr(baixar, "baixar", feitos.append)
+    monkeypatch.setattr(baixar.sys, "argv", ["baixar.py", "btc-1d-2021-2025", "mercados-1d-2016-2025"])
+    baixar.main()
+    assert feitos == ["btc-1d-2021-2025", "mercados-1d-2016-2025"]
+
+
+def test_sem_nome_explica_o_que_pedir(monkeypatch):
+    monkeypatch.setattr(baixar.sys, "argv", ["baixar.py"])
+    with pytest.raises(SystemExit, match="Diga qual dado baixar"):
+        baixar.main()
