@@ -43,6 +43,7 @@ Precisa de uma conta Google. Clique, rode a primeira célula e siga o caderno.
 | Regressão e Reamostragem: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-regressao-e-reamostragem.ipynb) |
 | Séries Temporais: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-series-temporais.ipynb) |
 | Sistemas de Execução e Integração com Corretoras: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-sistemas-de-execucao.ipynb) |
+| Stops e Alvos: Onde Sair: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-stops-e-alvos.ipynb) |
 | Validação, Robustez e Vieses: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-validacao-robustez-e-vieses.ipynb) |
 | Volatilidade e Regimes de Mercado: caderno do livro | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/livro-volatilidade-e-regimes.ipynb) |
 | AP01. Perda e recuperação | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP01-perda-e-recuperacao.ipynb) |
@@ -103,6 +104,7 @@ Precisa de uma conta Google. Clique, rode a primeira célula e siga o caderno.
 | AP56. Um mercado, vários livros | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP56-um-mercado-varios-livros.ipynb) |
 | AP57. Quanto disto é só o mercado? | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP57-so-o-mercado.ipynb) |
 | AP58. O preço de uma opção, por três caminhos | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP58-o-preco-de-uma-opcao.ipynb) |
+| AP59. As dez saídas em anos que não participaram da escolha | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/AP59-as-dez-saidas.ipynb) |
 | Projeto: Da frase ao teste | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/projeto-da-frase-ao-teste.ipynb) |
 | Projeto: Dados e motor de backtest | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/projeto-dados-e-motor.ipynb) |
 | Projeto: Dossiê de um dia extremo | [Abrir no Colab](https://colab.research.google.com/github/cyn166/muzitrade-cadernos/blob/main/cadernos/projeto-dossie-evento-extremo.ipynb) |

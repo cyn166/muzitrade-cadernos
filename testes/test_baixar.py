@@ -337,3 +337,57 @@ def test_sem_nome_explica_o_que_pedir(monkeypatch):
     monkeypatch.setattr(baixar.sys, "argv", ["baixar.py"])
     with pytest.raises(SystemExit, match="Diga qual dado baixar"):
         baixar.main()
+
+
+def test_perpetuo_por_hora_com_arquivo_sem_cabecalho():
+    import io, zipfile
+    from datetime import UTC, datetime
+    h0 = int(datetime(2020, 1, 1, tzinfo=UTC).timestamp() * 1000)
+
+    def ler(url, timeout=0):
+        if "klines" in url:
+            texto = "".join(f"{h0 + i * 3_600_000},10,12,9,11,5,0,0,0,0,0,0\n" for i in range(31 * 24))
+        else:
+            texto = "calc_time,funding_interval_hours,last_funding_rate\n" + "".join(f"{h0 + i * 28_800_000 + 3},8,0.0001\n" for i in range(93))
+        b = io.BytesIO()
+        with zipfile.ZipFile(b, "w") as z:
+            z.writestr("x.csv", texto)
+        b.seek(0)
+        return b
+
+    linhas, colunas, _ = baixar.perpetuo_horas("2020-01-01", "2020-01-31", ler=ler)
+    assert len(linhas) == 744 and linhas[0][0] == "2020-01-01 00:00"  # a primeira hora não vira cabeçalho
+    assert [x[-1] for x in linhas[:9]] == [0.0001, 0, 0, 0, 0, 0, 0, 0, 0.0001] and colunas[-1][0] == "funding"
+
+
+def ler_minutos(sem_marca=0, sem_candle=0):
+    """Um mês inventado de 1 minuto. Dá para tirar minutos da marcação ou do candle."""
+    import io, zipfile
+    from datetime import UTC, datetime
+    m0 = int(datetime(2023, 2, 1, tzinfo=UTC).timestamp() * 1000)
+
+    def ler(url, timeout=0):
+        marca = "markPriceKlines" in url
+        fora, preco = (sem_marca, "20,22,19,21") if marca else (sem_candle, "10,12,9,11")
+        texto = "".join(f"{m0 + i * 60_000},{preco},5,0,0,0,0,0,0\n" for i in range(fora, 28 * 1440))
+        b = io.BytesIO()
+        with zipfile.ZipFile(b, "w") as z:
+            z.writestr("x.csv", texto)
+        b.seek(0)
+        return b
+
+    return ler
+
+
+def test_perpetuo_por_minuto_traz_o_preco_de_marcacao_ao_lado():
+    linhas, colunas, ficha = baixar.perpetuo_minutos("2023-02-01", "2023-02-28", ler=ler_minutos(sem_marca=3))
+    assert len(linhas) == 28 * 1440 and linhas[-1][0] == "2023-02-28 23:59"
+    assert linhas[0] == ["2023-02-01 00:00", 10, 12, 9, 11, "", "", ""]  # sem marcação fica vazio, e não zero
+    assert linhas[3][1:] == [10, 12, 9, 11, 22, 19, 21] and len(colunas) == len(linhas[0])
+    assert ficha["limitacoes"].endswith("Minutos sem preço de marcação: 3")
+
+
+@pytest.mark.parametrize("falha, aviso", [({"sem_candle": 1}, "algum minuto"), ({"sem_marca": 1000}, "mais de 1%")])
+def test_perpetuo_por_minuto_nao_grava_dado_com_buraco(falha, aviso):
+    with pytest.raises(SystemExit, match=aviso):
+        baixar.perpetuo_minutos("2023-02-01", "2023-02-28", ler=ler_minutos(**falha))

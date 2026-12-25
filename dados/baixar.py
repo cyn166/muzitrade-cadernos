@@ -135,13 +135,14 @@ DA_BINANCE = "CC BY-NC-SA 4.0, sem uso comercial. Termos: https://data.binance.v
 CESTA = ["BTCUSDT", "ETHUSDT", "SOLUSDT", "BNBUSDT", "PETR4.SA", "VALE3.SA", "ITUB4.SA", "BOVA11.SA"]
 
 
-def tabela_zip(url: str, ler=urllib.request.urlopen) -> list[dict]:
-    """O CSV de dentro de um zip, com o nome das colunas."""
+def tabela_zip(url: str, ler=urllib.request.urlopen, nomes=None) -> list[dict]:
+    """O CSV de dentro de um zip, com o nome das colunas. Arquivo antigo pode vir sem cabeçalho: aí valem os `nomes`."""
     for tentativa in range(4):
         try:
             with ler(url, timeout=30) as r:
                 pacote = zipfile.ZipFile(io.BytesIO(r.read()))
-            return list(csv.DictReader(io.TextIOWrapper(pacote.open(pacote.namelist()[0]), encoding="utf-8")))
+            texto = pacote.read(pacote.namelist()[0]).decode("utf-8")
+            return list(csv.DictReader(io.StringIO(texto), fieldnames=nomes if nomes and texto[:1].isdigit() else None))
         except Exception:
             if tentativa == 3:
                 raise SystemExit(f"A fonte não respondeu: {url}. Nada foi gravado. Tente de novo em alguns minutos.") from None
@@ -185,6 +186,60 @@ def perpetuo(inicio="2023-01-01", fim="2025-12-31", simbolo="BTCUSDT", ler=urlli
         "origem": f"{ARQUIVOS}: klines, fundingRate e metrics",
         "licenca": DA_BINANCE,
         "limitacoes": "Uma exchange só. Traz o preço negociado, e a exchange liquida pelo preço de marcação. O funding é a soma do dia, e a cobrança usa o preço de cada horário. Os contratos em aberto não dizem quem está comprado",
+    }
+
+
+def perpetuo_horas(inicio: str, fim: str, simbolo="BTCUSDT", ler=urllib.request.urlopen):
+    """Uma hora por linha: o candle do perpétuo e a taxa de funding cobrada na abertura daquela hora."""
+    meses = sorted({d[:7] for d in todos_os_dias(inicio, fim)})
+    hora_de = lambda ms: datetime.fromtimestamp(int(ms) / 1000, UTC).strftime("%Y-%m-%d %H:00")
+    with ThreadPoolExecutor(12) as grupo:
+        candles = grupo.map(lambda m: tabela_zip(f"{ARQUIVOS}/monthly/klines/{simbolo}/1h/{simbolo}-1h-{m}.zip", ler, ["open_time", "open", "high", "low", "close", "volume"]), meses)
+        taxas = grupo.map(lambda m: tabela_zip(f"{ARQUIVOS}/monthly/fundingRate/{simbolo}/{simbolo}-fundingRate-{m}.zip", ler, ["calc_time", "funding_interval_hours", "last_funding_rate"]), meses)
+        candles, taxas = [x for lote in candles for x in lote], [x for lote in taxas for x in lote]
+    funding = {hora_de(x["calc_time"]): float(x["last_funding_rate"]) for x in taxas}
+    linhas = [[hora_de(x["open_time"]), *(float(x[c]) for c in ("open", "high", "low", "close", "volume")), funding.pop(hora_de(x["open_time"]), 0.0)] for x in candles]
+    conferir_horas(linhas, inicio, fim)
+    if funding or len(taxas) < len(linhas) / 8:
+        raise SystemExit("Falta funding, ou ele caiu fora das horas do período. Nada foi gravado.")
+    colunas = [*COLUNAS_HORA, ("funding", "numero", "fração", "Taxa cobrada na abertura desta hora, e zero nas outras. Positiva: o comprado paga ao vendido")]
+    return linhas, colunas, {
+        "nome": f"{simbolo} perpétuo, uma hora por linha, {inicio} a {fim}",
+        "origem": f"{ARQUIVOS}: klines e fundingRate",
+        "licenca": DA_BINANCE,
+        "limitacoes": "Uma exchange só. Traz o preço negociado, e não o de marcação. O candle não diz em que ordem a máxima e a mínima aconteceram",
+    }
+
+
+def perpetuo_minutos(inicio: str, fim: str, simbolo="BTCUSDT", ler=urllib.request.urlopen):
+    """Um minuto por linha: o candle do último preço e, ao lado, o candle do preço de marcação."""
+    meses = sorted({d[:7] for d in todos_os_dias(inicio, fim)})
+    minuto_de = lambda ms: datetime.fromtimestamp(int(ms) / 1000, UTC).strftime("%Y-%m-%d %H:%M")
+    nomes = ["open_time", "open", "high", "low", "close", "volume"]
+    with ThreadPoolExecutor(12) as grupo:
+        pedir = lambda tipo: [x for lote in grupo.map(lambda m: tabela_zip(f"{ARQUIVOS}/monthly/{tipo}/{simbolo}/1m/{simbolo}-1m-{m}.zip", ler, nomes), meses) for x in lote]
+        candles, marcas = pedir("klines"), {x["open_time"]: x for x in pedir("markPriceKlines")}
+    precos = ("open", "high", "low", "close")
+    dentro = [x for x in candles if inicio <= minuto_de(x["open_time"])[:10] <= fim]
+    linhas = [[minuto_de(x["open_time"]), *(float(x[c]) for c in precos), *(float(marcas[x["open_time"]][c]) if x["open_time"] in marcas else "" for c in precos[1:])] for x in dentro]
+    m0 = datetime.fromisoformat(inicio)
+    if [x[0] for x in linhas] != [(m0 + timedelta(minutes=i)).strftime("%Y-%m-%d %H:%M") for i in range(len(todos_os_dias(inicio, fim)) * 1440)]:
+        raise SystemExit("Falta, sobra ou repete algum minuto. Nada foi gravado.")
+    faltam = sum(x[-1] == "" for x in linhas)
+    if faltam > len(linhas) / 100:
+        raise SystemExit("Falta preço de marcação em mais de 1% dos minutos. Nada foi gravado.")
+    colunas = [
+        ("data", "data", "UTC", "Minuto de abertura do candle, no horário mundial"),
+        *((n, "numero", "USDT", t.replace("dia", "minuto")) for n, _, _, t in COLUNAS[1:5]),
+        ("marca_maxima", "numero", "USDT", "Maior preço de marcação do minuto"),
+        ("marca_minima", "numero", "USDT", "Menor preço de marcação do minuto"),
+        ("marca_fechamento", "numero", "USDT", "Último preço de marcação do minuto"),
+    ]
+    return linhas, colunas, {
+        "nome": f"{simbolo} perpétuo, um minuto por linha, com o preço de marcação, {inicio} a {fim}",
+        "origem": f"{ARQUIVOS}: klines e markPriceKlines",
+        "licenca": DA_BINANCE,
+        "limitacoes": f"Uma exchange só. Dentro do minuto, a ordem da máxima e da mínima também não aparece. Minutos sem preço de marcação: {faltam}",
     }
 
 
@@ -701,6 +756,15 @@ ESPECIAIS = {
     "btc-1m-2025-10": (btc_minuto, True),
     "btc-coinbase-1m-2025-10": (coinbase_minuto, True),
     "btc-perpetuo-1d-2023-2025": (perpetuo, True),
+    # O livro Stops e Alvos separa os anos: estes são os de explorar
+    "btc-perpetuo-1h-2020-2023": (lambda: perpetuo_horas("2020-01-01", "2023-12-31"), True),
+    "btc-perpetuo-1h-2024-2025": (lambda: perpetuo_horas("2024-01-01", "2025-12-31"), True),
+    "eth-perpetuo-1h-2024-2025": (lambda: perpetuo_horas("2024-01-01", "2025-12-31", "ETHUSDT"), True),
+    "sol-perpetuo-1h-2024-2025": (lambda: perpetuo_horas("2024-01-01", "2025-12-31", "SOLUSDT"), True),
+    # O cofre: só no capítulo 16, e uma vez
+    "btc-cofre-1h-2026": (lambda: perpetuo_horas("2026-01-01", "2026-11-30"), True),
+    "btc-perpetuo-1m-2023": (lambda: perpetuo_minutos("2023-01-01", "2023-12-31"), True),
+    "btc-perpetuo-1m-2025-10": (lambda: perpetuo_minutos("2025-10-01", "2025-10-31"), True),
     "btc-profundidade-2025-10": (profundidade, True),
     "cesta-1d-2021-2025": (cesta, True),
     "dash-topo-1s-2024-03-04": (dash_topo, True),

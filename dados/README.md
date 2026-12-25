@@ -42,6 +42,13 @@ Fica no git só dado com `pode_distribuir: "sim"`. Os outros, como os da Binance
 | `petr4-1d-2021-2025` | Petrobras (PETR4) na B3, um candle por dia, com o preço ajustado. Usado na AP11, na AP15 e na AP57 | Do Yahoo Finance, para uso pessoal. Fica só no computador de quem baixou |
 | `bova11-1d-2021-2025` | O fundo BOVA11, que acompanha o Ibovespa, no mesmo formato. Usado na AP57 | A mesma |
 | `btc-perpetuo-1d-2023-2025` | O perpétuo de Bitcoin, um dia por linha, com funding e contratos em aberto. Usado na AP13 e na AP14. Demora cerca de um minuto | Da Binance, sem uso comercial. Fica só no computador de quem baixou |
+| `btc-perpetuo-1h-2020-2023` | O perpétuo de Bitcoin, uma hora por linha, com o funding, de 2020 a 2023. Usado no livro Stops e Alvos | A mesma |
+| `btc-perpetuo-1h-2024-2025` | O mesmo contrato e o mesmo formato, em 2024 e 2025. Usado no livro Stops e Alvos e na AP59 | A mesma |
+| `eth-perpetuo-1h-2024-2025` | O perpétuo de Ethereum, no mesmo formato. Usado no livro Stops e Alvos | A mesma |
+| `sol-perpetuo-1h-2024-2025` | O perpétuo de Solana, no mesmo formato. Usado no livro Stops e Alvos | A mesma |
+| `btc-cofre-1h-2026` | O perpétuo de Bitcoin de janeiro a novembro de 2026, guardado para o teste final do livro Stops e Alvos. Só abra depois de escrever as suas regras | A mesma |
+| `btc-perpetuo-1m-2023` | O perpétuo de Bitcoin, minuto a minuto, em 2023, com o preço de marcação ao lado. Usado no livro Stops e Alvos. Demora cerca de um minuto | A mesma |
+| `btc-perpetuo-1m-2025-10` | O mesmo, em outubro de 2025. Usado no livro Stops e Alvos | A mesma |
 | `btc-profundidade-2025-10` | Quanto havia no livro do Bitcoin, minuto a minuto, em 9 e 10 de outubro de 2025. Usado na AP17 | A mesma |
 | `arb-1d-2023-2025` | O token Arbitrum (ARB) em dólar, um candle por dia. Usado na AP16 | A mesma |
 | `ipca-2021-2025` | A inflação de cada mês, com o dia em que o IBGE publicou. Usado na AP15 | Banco Central e IBGE. Veja a ficha que vem com o arquivo |
