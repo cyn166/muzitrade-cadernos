@@ -23,13 +23,13 @@ Fica no git só dado com `pode_distribuir: "sim"`. Os outros, como os da Binance
 
 | Pasta | Conteúdo | Licença |
 |---|---|---|
-| `precos-simulados` | 500 dias de um preço sorteado. Não é ativo real | Feito pela MuziTrade |
-| `candles-estragados` | Candles sorteados, com defeitos postos de propósito. Usado na AP09 | Feito pela MuziTrade |
+| `precos-simulados` | 500 dias de um preço sorteado. Não é ativo real | Feito pela Muzi |
+| `candles-estragados` | Candles sorteados, com defeitos postos de propósito. Usado na AP09 | Feito pela Muzi |
 | `petrobras-balancos` | Receita, lucro, ativo e patrimônio da Petrobras por trimestre, com o dia em que cada número foi entregue. Usado na AP15 | Dados abertos da CVM (ODbL) |
-| `livro-simulado` | 240 fotos sorteadas de um livro de ofertas, uma por minuto. Usado na AP17 e na AP40 | Feito pela MuziTrade |
-| `ordens-simuladas` | Uma hora de ordens sorteadas, com a hora em que entraram e saíram. Usado na AP18 | Feito pela MuziTrade |
-| `negocios-simulados` | Os negócios da mesma hora, com o lado de quem teve pressa. Usado na AP18 | Feito pela MuziTrade |
-| `empresas-simuladas` | Preços sorteados de empresas inventadas, com defeitos postos de propósito. Usado na AP23 | Feito pela MuziTrade |
+| `livro-simulado` | 240 fotos sorteadas de um livro de ofertas, uma por minuto. Usado na AP17 e na AP40 | Feito pela Muzi |
+| `ordens-simuladas` | Uma hora de ordens sorteadas, com a hora em que entraram e saíram. Usado na AP18 | Feito pela Muzi |
+| `negocios-simulados` | Os negócios da mesma hora, com o lado de quem teve pressa. Usado na AP18 | Feito pela Muzi |
+| `empresas-simuladas` | Preços sorteados de empresas inventadas, com defeitos postos de propósito. Usado na AP23 | Feito pela Muzi |
 
 ## O que se baixa
 

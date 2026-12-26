@@ -29,7 +29,7 @@ if __name__ == "__main__":
         "versao": "1.0",
         "criado_em": "2026-12-22",
         "origem": f"Gerado por gerar.py. Retorno logarítmico normal, média {MEDIA}, desvio {DESVIO} por dia, semente {SEMENTE}",
-        "licenca": "Feito pela MuziTrade. Sem dado de terceiros",
+        "licenca": "Feito pela Muzi. Sem dado de terceiros",
         "pode_distribuir": "sim",
         "arquivo": "precos.csv",
         "sha256": hashlib.sha256(conteudo).hexdigest(),

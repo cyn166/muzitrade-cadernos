@@ -1,4 +1,4 @@
-# Cadernos do MuziTrade Laboratório
+# Cadernos do Muzi Laboratório
 
 Os exercícios práticos do curso, para abrir no navegador ou no seu computador. As aulas ficam em [muzi.cynant.com.br](https://muzi.cynant.com.br).
 

@@ -1,4 +1,4 @@
-"""Código de apoio dos cadernos da MuziTrade Laboratório."""
+"""Código de apoio dos cadernos da Muzi Laboratório."""
 
 from .conferencia import conferir, mostrar
 from .dados import DadoInvalido, abrir
